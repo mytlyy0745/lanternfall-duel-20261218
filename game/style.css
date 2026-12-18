@@ -892,3 +892,7 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .defeat .result-lantern{left:565px;width:150px;height:238px;filter:drop-shadow(0 3px 5px #01050b) drop-shadow(0 0 30px #849eb6aa)}
 .victory .result-screen{background:radial-gradient(ellipse at 50% 42%,#f2b95166 0%,#f2b95132 24%,transparent 56%),linear-gradient(#49382220,#f2a83d18)}
 .defeat .result-screen{background:radial-gradient(ellipse at 50% 42%,#7890a055 0%,#7890a02b 24%,transparent 53%),linear-gradient(#101e3022,#070d18aa)}
+
+/* Round 137: quiet lantern warmth and resonance rings beneath the battlefield. */
+.table-felt:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 330px 240px at 50% 47%,#edb65b26,transparent 100%),radial-gradient(ellipse 270px 190px at 50% 47%,transparent 97%,#eac5791c 98%,transparent 99%),radial-gradient(ellipse 300px 215px at 50% 47%,transparent 98%,#eac57912 98.5%,transparent 99%)}
+.shot .resonance-line:before{color:#fff0bf;text-shadow:0 1px 2px #000,0 0 6px #efb85488}
