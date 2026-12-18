@@ -317,9 +317,17 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .result-screen>.text-button{position:absolute;bottom:2px;left:500px;width:280px;font-size:10px}
 .defeat .result-screen h1{color:#a4b4c4;text-shadow:0 3px #3d5066}
 .defeat .result-lantern{filter:drop-shadow(0 0 20px #6a8ca333);transform:rotate(12deg)}
+.defeat .result-lantern .lantern-rays{display:none}
+.defeat .victory-lantern-row{display:none}
+.defeat .result-lantern svg{filter:grayscale(.8) brightness(.65);transform:rotate(12deg)}
 .defeat .result-stats b{color:#bacbd8}
 .defeat .result-button{background:#142332;color:#b7c9d6;border-color:#647a8a;box-shadow:none}
-.defeat .night-sky{filter:saturate(.3)}
+.defeat .night-sky{filter:saturate(.18) brightness(.78)}
+.defeat .mountains{filter:grayscale(.7) brightness(.72)}
+.defeat .result-stats>div{border-color:#8292a655;background:#101b27ed}
+.defeat .result-stats b{color:#d0d9df;text-shadow:0 1px 8px #a9bdcc33}
+.defeat .result-stats span{color:#c1ccd3}
+.defeat .result-stats>div>i{color:#b0c0ca}
 .defeat .embers i{background:#9ba7aa;box-shadow:none;animation-name:ash}
 .victory .hanging-lantern{animation:sway 4s ease-in-out var(--delay) infinite alternate,light-lantern 1.4s ease-out both;animation-delay:var(--delay),calc(var(--delay)*-.2)}
 .victory .result-screen h1{animation:victory-word 1.2s cubic-bezier(.1,.8,.3,1.2) both}
