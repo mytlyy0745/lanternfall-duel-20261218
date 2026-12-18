@@ -928,3 +928,11 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .victory .result-screen:after{background:linear-gradient(180deg,transparent 67%,#eab95b18 74%,transparent 82%);mix-blend-mode:screen}
 @keyframes sky-rise{0%,100%{transform:translateY(24px);opacity:.35}50%{transform:translateY(-34px);opacity:.9}}
 
+
+/* Round 97 — clear the selected spell name and keep cover callouts legible. */
+.shot .hand-card.is-selected .cost-gem{left:-17px;top:-9px}
+.shot .hand-card.is-selected .card-name{left:22px;right:4px;padding-left:2px;padding-right:1px;font-size:10.6px;letter-spacing:-.7px}
+.shot .targeting-arc .aim-line{d:path('M1084 397 C950 320 760 300 620 360')}
+.shot .round-label{display:none}
+.shot .resonance-line:before{top:auto;bottom:-17px}
+.shot .shot-damage{top:108px;left:462px;z-index:24}
