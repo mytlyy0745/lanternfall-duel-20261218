@@ -90,6 +90,10 @@ function scoreAction(s,side,a,base){
   score+=resonancePlanScore(s,side,a,next);
   const c=actionCard(s,side,a);
   if(c?.type==='creature'&&has(c,'Rush'))score+=.7;
+  // Balance pass: give situational utility cards enough weight to compete.
+  if(c?.name==='Deep Current'&&s.players[side].hp<29)score+=1.35;
+  if(c?.name==='Astral Aegis'&&s.players[side].shield<4)score+=.9;
+  if(c?.name==='Elder Treant'&&s.players[side].energy>=6)score+=.65;
  }
  return {a,next,score};
 }
