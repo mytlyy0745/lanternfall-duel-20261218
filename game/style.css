@@ -232,8 +232,11 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .title .edge-lantern.left,.victory .edge-lantern.left,.defeat .edge-lantern.left{left:27px}
 .title .edge-lantern.right,.victory .edge-lantern.right,.defeat .edge-lantern.right{right:27px}
 .title .water,.victory .water,.defeat .water{height:100px}
+.title .lantern-strings{top:-74px;opacity:.42}
+.title .hanging-lantern{top:-46px!important;opacity:.78}
 .title-eyebrow{position:absolute;top:51px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:4px}
-.title-name{position:absolute;left:0;right:0;top:67px;text-align:center;font:84px/.93 Georgia,'Times New Roman',serif;letter-spacing:6px;margin:0;color:#f2d398;text-shadow:0 3px 0 #6c4f2d,0 8px 35px #0008}
+.title-eyebrow{top:45px;z-index:2;text-shadow:0 2px 8px #07121c,0 0 15px #07121c}
+.title-name{position:absolute;left:0;right:0;top:68px;text-align:center;font:84px/.93 Georgia,'Times New Roman',serif;letter-spacing:6px;margin:0;color:#f2d398;text-shadow:0 0 18px #edbd6755,0 0 46px #e4a94045,0 3px 0 #6c4f2d,0 8px 35px #0008;z-index:2}
 .title-name span{display:block;font-size:59px;letter-spacing:25px;margin:12px 0 0 25px;color:#d7ac61}
 .title-tagline{position:absolute;top:248px;left:0;right:0;text-align:center;font:italic 18px Georgia;letter-spacing:2px;color:#c5d1c6;margin:0}
 .title-fan{position:absolute;left:250px;right:250px;top:293px;height:205px;display:flex;justify-content:center;align-items:center;gap:20px}
@@ -244,10 +247,10 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .showcase .card-name{font-size:13px}
 .title-controls{position:absolute;top:523px;left:0;right:0;text-align:center}
 .difficulty-picker{display:flex;gap:8px;justify-content:center;margin-bottom:15px}
-.difficulty{width:155px;padding:8px 10px;border:1px solid #bda06b55;border-radius:6px;background:#0d1c27ce;transition:border-color .2s,background .2s}
+.difficulty{width:155px;padding:10px;border:1px solid #c6a56899;border-radius:2px;background:linear-gradient(145deg,#26343aee,#111e26f5 55%,#30291fee);box-shadow:inset 0 0 0 2px #080f16aa,inset 0 1px #f3d99433,0 5px 12px #0007;transition:border-color .2s,background .2s}
 .difficulty b{font-size:11px;letter-spacing:2px;display:block;color:#c6c5b0}
-.difficulty span{font-size:11px;display:block;color:#819b9b;margin-top:4px}
-.difficulty.chosen{border-color:#dfbb6b;background:#3b3526dc;box-shadow:inset 0 0 12px #c99b3418}
+.difficulty span{font-size:11px;display:block;color:#c0ceca;margin-top:4px}
+.difficulty.chosen{border-color:#f0cb78;background:linear-gradient(145deg,#554525f2,#29281fee);box-shadow:inset 0 0 0 2px #130f0aaa,inset 0 0 18px #e2ae4538,0 0 12px #e3b85b33}
 .difficulty.chosen b{color:#ffe1a0}
 .begin-button{width:280px;padding:14px 24px;font-size:20px;letter-spacing:2px}
 .begin-button span{margin-left:15px}
@@ -255,7 +258,7 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .title-links .text-button{font-size:10px}
 .title-links>span{font-size:9px;color:#92a3a3;letter-spacing:1px}
 .suit-legend{position:absolute;left:40px;right:40px;top:507px;display:flex;justify-content:center;gap:50px}
-.suit-legend span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b8c6bc}
+.suit-legend span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f0ead8;text-shadow:0 1px 4px #000;background:#101b22c9;padding:4px 9px;border:1px solid #c5a26466}
 .suit-legend b{color:var(--suit);font-size:19px;margin-right:5px}
 .title-footer{position:absolute;left:0;right:0;bottom:13px;text-align:center;font-size:9px;letter-spacing:2px;color:#879a9a}
 .title-footer span{color:#c0a269;margin:0 10px}
