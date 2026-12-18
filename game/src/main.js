@@ -37,7 +37,7 @@ async function dispatch(action,data={},element=null){
  if(action==='mute'){audio.toggle();paint();return;}audio.unlock();
  if(action==='tooltip'){const c=selectedTooltip(state,data.uid);if(!c||ui.inspect)return;stage.querySelector('.card-tooltip')?.remove();const r=element.getBoundingClientRect(),b=stage.getBoundingClientRect(),scale=b.width/1280,t=document.createElement('div');t.className='card-tooltip';t.innerHTML='<b>'+c.name+'</b>'+c.cost+' energy · '+c.suit+'<p><em>“'+c.flavour+'”</em></p><p>'+c.text+'</p>'+keywordHelp(c);t.style.left=Math.min(1020,Math.max(20,(r.left-b.left)/scale))+'px';t.style.top=Math.max(150,(r.top-b.top)/scale-130)+'px';stage.append(t);return;}
  if(action==='cancel'){ui.selected=null;ui.inspect=null;ui.rules=false;paint();return;}
- if(action==='rules'){ui.rules=true;paint();return;}if(action==='close-rules'){ui.rules=false;paint();return;}
+ if(action==='rules'){ui.rules=true;paint();return;}if(action==='chronicle-toggle'){ui.chronicleExpanded=!ui.chronicleExpanded;paint();return;}if(action==='close-rules'){ui.rules=false;paint();return;}
  if(action==='tutorial-next'||action==='tutorial-skip'){if(action==='tutorial-skip'||ui.tutorialStep>=2){ui.tutorial=false;try{localStorage.setItem('lanternfall-tutorial','done');}catch{}}else ui.tutorialStep++;paint();return;}
  if(action==='resonance-help'){fx.notify(data.value+': '+SUITS[data.value].effect+'. Trigger with your second matching suit this turn.');return;}
  if(action==='difficulty'){ui.difficulty=data.value;try{localStorage.setItem('lanternfall-difficulty',ui.difficulty);}catch{}audio.play('button');paint();return;}
