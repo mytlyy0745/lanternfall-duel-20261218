@@ -1,19 +1,11 @@
 // art.js — Game module.
-import {SUITS} from './cards.js';
 import {thornCardIllustration,starCardIllustration} from './grove-astral-art.js';
-const figures={
- imp:'<path d="M55 88l-13-9 9-24-5-20 18 10 17-2 18-13-2 27 17 22-17 10z"/><path d="M59 60l9 4-11 4m29-8-9 4 11 4" fill="none" stroke="#ffdb65" stroke-width="3"/><path d="M98 87q26-13 22-33q24 30-8 44" fill="none" stroke-width="7"/>',
- archer:'<path d="M70 43l-18 48h48L84 55l19 6 3-7-21-18z"/><circle cx="78" cy="29" r="12"/><path d="M114 23q28 31 0 62l9-31z" fill="none" stroke="#fcd579" stroke-width="3"/><path d="M87 51h52m-6-4 6 4-6 4" stroke="#ffd475" stroke-width="2"/>',
- duelist:'<path d="M69 44l-18 51h51L87 50l15-14-5-5-21 15z"/><circle cx="77" cy="30" r="12"/><path d="M99 33l24-25 4 5-24 25  m-37 23L32 81l-3-5 34-25" fill="#ffe6a3"/><path d="M56 83l-11 22m43-22 18 22" stroke-width="9" stroke="currentColor"/>',
- phoenix:'<path d="M80 85Q49 30 16 31q10 40 49 47Q37 64 16 72q17 30 54 20l10 17 10-17q38 10 54-20-24-8-49 6 40-8 49-47-33-1-64 54Z"/><path d="M77 70l3-25 11 15-3 19" fill="#ffe397"/><path d="M71 94l-8 20m17-20v23m9-23 9 20" stroke="#ffbe54" stroke-width="3"/>',
-};
-function meteorLanternScene(){return '<path d="M130 5L64 79 48 65 101 1" fill="#ffb75b" opacity=".7"/><path d="M137 4L75 86 57 68 113 1" fill="#ffe3a3"/><circle cx="65" cy="76" r="19" fill="#eb6c38" stroke="#fff2b5" stroke-width="3"/><path d="M47 94l-22 13m65-18 27 13" stroke="#ffcb66" stroke-width="3"/>';}
+import {emberCardIllustration} from './ember-art.js';
 export function cardIllustration(c,uid='art'){
  if(c.suit==='Tide')return tideCardIllustration(c.art,uid);
  if(c.suit==='Thorn')return thornCardIllustration(c.art,uid);
  if(c.suit==='Star')return starCardIllustration(c.art,uid);
- const color=SUITS[c.suit].color, id=uid.replaceAll(' ','');let subject=figures[c.art]||meteorLanternScene();
- return '<svg class="illustration" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="'+id+'" x2=".2" y2="1"><stop stop-color="#132842"/><stop offset=".66" stop-color="'+color+'"/><stop offset="1" stop-color="#192836"/></linearGradient></defs><rect width="160" height="116" fill="url(#'+id+')"/><circle cx="124" cy="25" r="19" fill="#fff0b8" opacity=".8"/><circle cx="119" cy="22" r="19" fill="#1e3448" opacity=".22"/><g fill="#ffe4a0"><circle cx="18" cy="17" r="1.2"/><circle cx="52" cy="13" r="1"/><circle cx="143" cy="51" r="1.1"/><circle cx="29" cy="38" r="1"/></g><path d="M0 82l25-23 23 17 32-27 29 28 26-16 25 22v33H0" fill="#102830" opacity=".55"/><path d="M0 103Q35 86 67 100T160 92V116H0" fill="#102329"/><g fill="#162a32" color="#162a32">'+subject+'</g><path d="M8 116V58m-5 5h11M148 116V70m-5 5h11" stroke="#14242c" stroke-width="2"/><path d="M2 65h17l-2 16H4zM139 77h17l-2 15h-13z" fill="#f4bc60" opacity=".9"/><path d="M7 82v9m141 2v8" stroke="#ebc57c" stroke-width="1"/><path d="M0 112q40-9 80 0t80-2" fill="none" stroke="#dbcb96" opacity=".4"/></svg>';
+ return emberCardIllustration(c.art,uid);
 }
 // Tide scenes use their own coastlines and subjects, with instance-scoped SVG paint.
 function tideCardIllustration(art,uid){
