@@ -26,7 +26,7 @@ function heroHud(s,side,ui){
  const name=enemy?'THE ASHEN KEEPER':'THE MOONWARDEN';
  const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 4 7-1 12 6c5-7 15-2 9 6Z"/><path d="M4 8q1-4 5-2" fill="none" stroke="#ffe1b2" stroke-width="1.5"/></svg>';
  const shield='<svg viewBox="0 0 24 26" aria-hidden="true"><path d="M12 2 22 6l-2 12-8 6-8-6L2 6Z"/><path d="M12 6v13M6 8l6-2 6 2" fill="none" stroke="#e7fff8" stroke-width="1.5"/></svg>';
- const profile=enemy?({easy:['WANDERER','#75e0bc','GENTLE · 900MS'],normal:['KEEPER','#ffd47f','STEADY · 680MS'],hard:['ECLIPSE','#b99cff','SWIFT · 420MS']}[s.difficulty]||['KEEPER','#ffd47f','STEADY · 680MS']):null;
+ const profile=enemy?({easy:['WANDERER','#75e0bc','GENTLE · SOFT LIGHT'],normal:['KEEPER','#ffd47f','STEADY · KEEPS THE WATCH'],hard:['ECLIPSE','#b99cff','SWIFT · HUNTS THE DAWN']}[s.difficulty]||['KEEPER','#ffd47f','STEADY · KEEPS THE WATCH']):null;
  return '<button data-action="hero" data-side="'+side+'" class="hero-hud '+side+' '+(lowHealth?'low-health ':'')+(lethalBoard?'lethal-board ':'')+(canTarget?'hero-target':'')+'" aria-label="'+name+', '+Math.max(0,p.hp)+' life, '+p.shield+' shield"><span class="portrait '+side+'">'+heroPortrait(side,s.difficulty)+'</span><span class="hero-identity"><small>'+(enemy?'YOUR OPPONENT':'YOU')+'</small><b>'+name+'</b>'+(enemy?'<i class="difficulty-tag" style="--difficulty-color:'+profile[1]+'">✦ '+profile[0]+' <span>'+profile[2]+'</span></i>':'')+'</span><span class="hero-vitals"><span class="hero-life">'+heart+'<strong>'+Math.max(0,p.hp)+'</strong></span><span class="hero-shield">'+shield+'<strong>'+p.shield+'</strong></span></span></button>';
 }
 function renderTable(app,s,ui){

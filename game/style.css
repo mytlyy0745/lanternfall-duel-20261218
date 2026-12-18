@@ -481,6 +481,12 @@ to{opacity:1}
 .shot .chronicle{background:#0c1823ed}
 .shot .intent-banner{box-shadow:0 0 24px #f0782950,inset 0 0 14px #ffb25513}
 .shot .resonance-heading b{color:#ffdc90}
+.shot .resonance-line{z-index:20;height:52px}
+.shot .resonance-track{z-index:21;left:170px;width:690px;padding-left:18px;padding-right:18px}
+.shot .suit-slots{gap:10px}
+.shot .hand-card.is-selected{flex-basis:150px;width:150px;z-index:22}
+.shot .hand-card.is-selected .card-name{font-size:13px;letter-spacing:-.8px}
+.shot .hand-card.is-selected .card-rules span{font-size:12px;line-height:1.18;padding-left:3px;padding-right:3px}
 .shot .suit-slot.preview em{transform:scaleX(.78)!important}
 .shot .selection-prompt{display:none}
 
