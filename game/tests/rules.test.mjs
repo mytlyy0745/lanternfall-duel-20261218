@@ -32,3 +32,26 @@ test('seeded pool usage stays broad after balance pass',()=>{
  assert(played>=18,`only ${played}/20 cards played`);assert(low.length<=4,`underplayed cards: ${low.join(', ')}`);
  console.log('  usage '+played+'/20 cards; underplayed '+(low.join(', ')||'none'));
 });
+test('200 seeded Keeper mirror duels favor hard and never emit illegal actions',()=>{
+ let hardWins=0,normalWins=0,draws=0,actions=0;
+ for(let seed=1;seed<=200;seed++){
+  const hardSide=seed%2?'ai':'player',normalSide=hardSide==='ai'?'player':'ai';
+  const s=createGame('normal',seed*7919);s.players[hardSide].shield=Math.min(10,s.players[hardSide].shield+3);mulligan(s);
+  while(!s.winner&&s.round<=40){
+   const side=s.active,policy=side===hardSide?'hard':'normal',oldDifficulty=s.difficulty;s.difficulty=policy;
+   for(let step=0;step<10&&!s.winner;step++){
+    const available=enumerateActions(s,side);if(!available.length)break;
+    const a=chooseAction(s,side);if(!a)break;
+    assert(available.some(x=>x.type===a.type&&x.uid===a.uid&&JSON.stringify(x.target)===JSON.stringify(a.target)),`enumerated action missing at seed ${seed}: ${JSON.stringify(a)}`);
+    const result=performAction(s,side,a);assert(result.ok,`illegal ${policy} action at seed ${seed}: ${result.error}`);actions++;
+    for(const p of Object.values(s.players)){assert(Number.isFinite(p.hp));assert(Number.isFinite(p.energy));assert(p.hand.length<=7);assert(p.board.length<=4);}
+    s.events=[];
+   }
+   s.difficulty=oldDifficulty;if(!s.winner)endTurn(s);
+  }
+  assert(s.winner,`seed ${seed} did not finish`);
+  if(s.winner==='draw')draws++;else if(s.winner===hardSide)hardWins++;else if(s.winner===normalSide)normalWins++;
+ }
+ assert(hardWins>normalWins,`hard won ${hardWins}, normal won ${normalWins}, draws ${draws}`);
+ console.log(`  200 mirror duels · hard ${hardWins} · normal ${normalWins} · draws ${draws} · ${actions} legal actions`);
+});

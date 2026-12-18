@@ -27,6 +27,12 @@ export function performAction(s,side,a){return a.type==='play'?playCard(s,side,a
 function boardValue(c){return c.atk*1.45+Math.min(c.health,8)*.8+(has(c,'Guard')?1.2:0)+(has(c,'Drain')?1.7:0)+(c.ward?1.2:0)+(c.ready&&!c.attacked?c.atk*.3:0);}
 function threatValue(c){return c.atk*1.5+Math.min(c.health,8)*.7+c.cost*.35+(has(c,'Guard')?2.2:0)+(has(c,'Drain')?1.8:0)+(has(c,'Ward')?1:0);}
 function resonanceValue(suit){return suit==='Ember'?2.4:suit==='Tide'?1.3:suit==='Thorn'?2.1:1.8;}
+function faceThreat(s,defender){
+ const attackers=s.players[other(defender)].board.filter(c=>c.ready&&!c.attacked).slice().sort((a,b)=>a.atk-b.atk);
+ let guards=s.players[defender].board.filter(c=>has(c,'Guard')).reduce((sum,c)=>sum+c.health,0),damage=0;
+ for(const c of attackers){if(guards>0)guards=Math.max(0,guards-c.atk);else damage+=c.atk;}
+ return damage;
+}
 function actionCard(s,side,a){return a.type==='play'?s.players[side].hand.find(c=>c.uid===a.uid):s.players[side].board.find(c=>c.uid===a.uid);}
 
 // Board evaluation and tactical scoring.
@@ -91,6 +97,17 @@ function scoreAction(s,side,a,base){
  else{
   score+=removalScore(s,side,a);
   score+=resonancePlanScore(s,side,a,next);
+  const threatened=faceThreat(s,side),afterThreat=faceThreat(next,side),vitals=s.players[side].hp+s.players[side].shield;
+  if(threatened>=vitals){
+   if(afterThreat<threatened)score+=Math.min(22,(threatened-afterThreat)*2.4)+(afterThreat<vitals?14:0);
+   else if(c.name==='Astral Aegis'&&next.players[side].hp+next.players[side].shield>vitals)score+=12;
+  }
+  // Clear a Guard before spending ready attacks when removal opens meaningful face damage.
+  if(a.target&&!a.target.hero&&s.players[side].board.some(x=>x.ready&&!x.attacked)){
+   const target=s.players[other(side)].board.find(x=>x.uid===a.target.uid);
+   if(target&&has(target,'Guard')&&!next.players[other(side)].board.some(x=>has(x,'Guard')))
+    score+=Math.min(5,s.players[side].board.filter(x=>x.ready&&!x.attacked).reduce((sum,x)=>sum+x.atk,0)*.65);
+  }
   const c=actionCard(s,side,a);
   if(c?.type==='creature'&&has(c,'Rush'))score+=.7;
   // Balance pass: give situational utility cards enough weight to compete.
@@ -164,6 +181,10 @@ export function chooseAction(s,side=s.active){
   ranked.sort((a,b)=>b.score-a.score);
  }
  if(difficulty==='easy'&&randomStep(s)<.25)return ranked[Math.floor(randomStep(s)*Math.min(3,ranked.length))].a;
+ if(difficulty!=='easy'&&ranked[0].score>-.5){
+  const margin=difficulty==='hard'?.4:.9,near=ranked.filter(entry=>ranked[0].score-entry.score<=margin);
+  return near[Math.floor(randomStep(s)*near.length)].a;
+ }
  return ranked[0].score>-.5?ranked[0].a:(ranked.find(entry=>entry.a.type==='attack')?.a??null);
 }
 
