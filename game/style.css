@@ -868,3 +868,6 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .card[style*="--suit:#2879c7"] .art-window .illustration{filter:saturate(1.38) contrast(1.1) hue-rotate(8deg)}
 .card[style*="--suit:#007c72"] .art-window .illustration{filter:saturate(1.42) contrast(1.12) hue-rotate(-8deg)}
 .card[style*="--suit:#a66a00"] .art-window .illustration{filter:saturate(1.42) contrast(1.12) sepia(.16) hue-rotate(8deg)}
+
+/* Round 133: result subtitle clear of headline descenders. */
+.result-screen .result-subtitle{margin-top:20px}
