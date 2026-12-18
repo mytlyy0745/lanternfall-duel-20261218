@@ -883,3 +883,12 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .title .title-links{gap:26px;flex-wrap:nowrap;white-space:nowrap;margin-top:14px}
 .title .title-links .text-button,.title .title-links>span{font-size:15px;letter-spacing:1px;color:#f3dbab}
 .title .title-footer{display:none}
+
+/* Round 136: fill the result-screen header space with larger portrait art and lantern light. */
+.result-screen .result-portrait{width:180px;height:209px}
+.victory .result-hero.moonwarden-triumphant{transform:scale(1.42);filter:drop-shadow(0 0 28px #ffd467aa)}
+.defeat .result-hero.keeper-bowing{transform:scale(1.42);filter:drop-shadow(0 0 28px #91a8bcaa)}
+.victory .result-lantern{left:576px;width:128px;height:237px;filter:drop-shadow(0 0 68px #ffcf46)}
+.defeat .result-lantern{left:565px;width:150px;height:238px;filter:drop-shadow(0 3px 5px #01050b) drop-shadow(0 0 30px #849eb6aa)}
+.victory .result-screen{background:radial-gradient(ellipse at 50% 42%,#f2b95166 0%,#f2b95132 24%,transparent 56%),linear-gradient(#49382220,#f2a83d18)}
+.defeat .result-screen{background:radial-gradient(ellipse at 50% 42%,#7890a055 0%,#7890a02b 24%,transparent 53%),linear-gradient(#101e3022,#070d18aa)}
