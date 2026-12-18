@@ -818,3 +818,7 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .hand .card-rules strong{font-size:12px;line-height:16px;letter-spacing:0;padding:3px 0;text-shadow:0 1px 2px #000}
 .hand .card-rules span,.shot .hand .card-rules span,.shot .hand-card.is-selected .card-rules span{font-size:12px;line-height:1.15;padding:3px}
 .hand .stat-badge,.hand .spell-seal{bottom:0}
+
+/* Round 124: title wordmark contrast, solid bright gold over a soft dark halo. */
+.title .title-name{background:radial-gradient(ellipse 62% 96% at 50% 46%,#050d16d9 0%,#050d1680 58%,transparent 78%);-webkit-background-clip:border-box;background-clip:border-box;color:#ffe9ae;text-shadow:0 2px 0 #4a3410,0 0 6px #000,0 0 22px #000c,0 6px 28px #000;padding:10px 0 14px}
+.title .title-name span{color:#ffd98a;text-shadow:0 2px 0 #4a3410,0 0 18px #000c}
