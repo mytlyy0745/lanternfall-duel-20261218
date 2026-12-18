@@ -272,6 +272,24 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .result-detail span{color:#d6b770;margin:0 15px}
 .result-button{position:absolute;top:590px;left:480px;width:320px;font-size:15px;padding:14px 20px}
 .result-screen>.text-button{position:absolute;bottom:2px;left:500px;width:280px;font-size:10px}
+.victory .result-screen{background:radial-gradient(ellipse at 50% 28%,#f2b95135,transparent 48%),linear-gradient(#49382220,#f2a83d18)}
+.defeat .result-screen{background:radial-gradient(ellipse at 50% 28%,#7890a022,transparent 45%),linear-gradient(#101e3022,#070d18aa)}
+.result-screen h1{top:286px;font-size:112px;z-index:2}
+.result-hero.moonwarden-triumphant{transform:scale(1.2);filter:drop-shadow(0 0 20px #ffd46788)}
+.victory .result-hero.moonwarden-triumphant .result-portrait{box-shadow:0 0 0 2px #ffd467,0 0 32px #ffc84caa}
+.defeat .result-heroes{filter:grayscale(.75) saturate(.45);opacity:.8}
+.defeat .result-hero.keeper-bowing{transform:scale(1.2);filter:drop-shadow(0 0 20px #91a8bc88)}
+.defeat .result-hero.keeper-bowing .result-portrait{box-shadow:0 0 0 2px #9db4c8,0 0 32px #829cb488}
+.victory .result-lantern{filter:drop-shadow(0 0 54px #ffcf46)}
+.defeat .result-lantern{filter:grayscale(1) brightness(.6) drop-shadow(0 0 22px #7890a0)}
+.victory .result-stats b{font-size:50px}
+.result-detail{top:550px;font-size:15px}
+.result-button{top:584px}
+.result-screen>.text-button{bottom:4px;font-size:12px}
+.defeat .result-screen h1{color:#c0d0df}
+.defeat .result-subtitle{color:#d2deea}
+.defeat .result-stats b{font-size:50px}
+.victory-lantern-row{top:198px}
 .defeat .result-screen h1{color:#a4b4c4;text-shadow:0 3px #3d5066}
 .defeat .result-lantern{transform:rotate(12deg)}
 .defeat .result-lantern .lantern-rays,.defeat .victory-lantern-row{display:none}
