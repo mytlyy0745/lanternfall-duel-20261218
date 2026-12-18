@@ -43,27 +43,32 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 #toast.visible{opacity:1}
 .table-wordmark{position:absolute;right:26px;top:24px;text-align:center;width:176px;color:#ddc183;font:21px Georgia,serif;letter-spacing:2px}
 .table-wordmark span{display:block;font-size:13px;letter-spacing:7px;margin-top:3px}
-.hero-hud{position:absolute;left:31px;width:235px;height:111px;text-align:left;z-index:7}
+.hero-hud{position:absolute;left:31px;width:235px;height:137px;text-align:left;z-index:7}
 .hero-hud.ai{top:14px}
-.portrait{position:absolute;left:0;top:3px;border:2px solid #d7b36b;border-radius:50%;width:65px;height:65px;display:grid;place-items:center;box-shadow:0 0 0 4px #181d27,0 0 0 5px #9c7c46;background:radial-gradient(circle at 40% 30%,#714438,#202330 70%)}
-.portrait span{font:46px Georgia;color:#f1d196;text-shadow:0 0 14px #ffb86d}
-.portrait.player{background:radial-gradient(circle at 40% 30%,#397c70,#152d3a 70%)}
-.hero-identity{position:absolute;left:83px;top:1px;white-space:nowrap}
-.hero-identity small{display:block;color:#acada7;letter-spacing:2px;font-size:11px;margin:2px 0 6px}
-.hero-identity b{font:16px Georgia;letter-spacing:.5px}
-.hero-vitals{position:absolute;left:82px;top:37px;display:flex;align-items:center;gap:12px}
-.hero-life{font-size:45px;font-weight:900;line-height:1.1;text-shadow:2px 3px #161d20}
-.hero-life i{font-style:normal;color:#ff6656;font-size:29px}
-.hero-shield{font-size:30px;font-weight:bold;color:#93e7f6;text-shadow:2px 2px #08151c}
-.hero-shield i{font-style:normal;font-size:24px}
+.portrait{position:absolute;left:0;top:0;width:112px;height:128px;filter:drop-shadow(0 4px 5px #0009)}
+.hero-portrait-art{display:block;width:100%;height:100%}
+.hero-identity{position:absolute;left:120px;top:9px;white-space:nowrap;text-shadow:0 2px 3px #07111e}
+.hero-identity small{display:block;color:#b8c5c2;letter-spacing:1.6px;font-size:10px;margin:2px 0 7px}
+.hero-identity b{font:14px Georgia;letter-spacing:.3px;color:#f4deb1}
+/* Raised enamel pins overlap the engraved frame; the numerals remain live text. */
+.hero-vitals{position:absolute;left:82px;top:78px;display:flex;align-items:center;gap:5px;filter:drop-shadow(0 3px 3px #0007)}
+.hero-life,.hero-shield{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;height:47px;border:2px solid #d2ae70;border-radius:13px 13px 17px 17px;box-shadow:0 2px 0 #59412b,inset 0 0 0 1px #fff0be55,inset 0 5px 8px #fff1;text-shadow:0 2px 1px #250d18}
+.hero-life{min-width:87px;padding:0 7px;background:linear-gradient(150deg,#ad514f 0,#6c292f 48%,#3d1e2a 50%,#79383a 100%);color:#fff2d6}
+.hero-shield{min-width:66px;height:41px;padding:0 5px;gap:3px;background:linear-gradient(150deg,#397f91 0,#245365 48%,#163448 50%,#32667a 100%);border-color:#aac5c6;color:#e1fcf4;text-shadow:0 2px 1px #102438}
+.hero-vitals strong{font-size:35px;line-height:1;font-weight:900;letter-spacing:-1px}
+.hero-shield strong{font-size:27px}
+.hero-vitals svg{width:23px;height:25px;flex:none;fill:#ff9c86;stroke:#ffd4a4;stroke-width:1;filter:drop-shadow(0 1px 1px #270e23)}
+.hero-shield svg{width:19px;height:23px;fill:#65b9ce;stroke:#c9eee5}
+.hero-life:before,.hero-life:after,.hero-shield:before,.hero-shield:after{content:'';position:absolute;top:4px;width:2px;height:2px;border-radius:50%;background:#fff1b8;box-shadow:0 1px 1px #261c25}
+.hero-life:before,.hero-shield:before{left:5px}
+.hero-life:after,.hero-shield:after{right:5px}
 .hero-hud.player{top:541px;width:222px;height:140px}
-.hero-hud.player .portrait{top:4px}
-.hero-hud.player .hero-identity{top:3px;left:78px}
-.hero-hud.player .hero-identity b{font-size:14px}
-.hero-hud.player .hero-vitals{left:1px;top:83px;gap:20px}
-.hero-hud.player .hero-life{font-size:51px}
+.hero-hud.player .portrait{top:-8px}
+.hero-hud.player .hero-identity{top:9px;left:116px;width:104px;white-space:normal}
+.hero-hud.player .hero-identity b{display:block;font-size:13px;line-height:1.4}
+.hero-hud.player .hero-vitals{left:63px;top:88px}
 .hero-target{filter:drop-shadow(0 0 8px #ed8e55)}
-.hero-target .portrait{border-color:#ff8c67;box-shadow:0 0 0 5px #ff5b4738}
+.hero-target .portrait{filter:drop-shadow(0 0 5px #ff956c) drop-shadow(0 0 10px #ff5b47aa)}
 .intent-banner{position:absolute;left:350px;right:269px;top:16px;min-height:53px;padding:8px 13px;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#612824ed,#3d2127ed);border:1px solid #d4854a;border-radius:9px;box-shadow:0 0 24px #f0782921,inset 0 0 12px #ff9e3d0d}
 .intent-icon{font-size:29px;color:#ffad60;text-shadow:0 0 16px #f68e42}
 .intent-banner small{font-size:11px;letter-spacing:1.5px;display:block;color:#edbc96;margin-bottom:5px}
@@ -198,6 +203,7 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .small-button{font-size:11px;padding:8px 12px;letter-spacing:.7px}
 .cancel-button{padding:3px 5px;color:#c1bda9;font-size:14px}
 .shot-dim{position:absolute;inset:0;background:#02081255;z-index:13;pointer-events:none}
+.shot .hero-hud{z-index:14}
 .targeting-arc{position:absolute;inset:0;width:1280px;height:720px;z-index:15;pointer-events:none;filter:drop-shadow(0 0 7px #ffd45c)}
 .aim-line{fill:none;stroke:#ffd45c;stroke-width:6;stroke-dasharray:14 10;stroke-linecap:round}
 .target-reticle{fill:none;stroke:#ff5148;stroke-width:4;filter:drop-shadow(0 0 7px #ff3e35);animation:reticle-pulse .7s ease-in-out infinite alternate;transform-origin:443px 260px}

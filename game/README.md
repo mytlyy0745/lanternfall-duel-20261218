@@ -23,6 +23,7 @@ All four scenes use fixed seeds/states and disable animation, sound, interaction
 - src/state.js: DOM-free rules, targeting, combat, fatigue, resonance and results.
 - src/ai.js: legal-action enumeration, evaluation, bounded lethal search and difficulties.
 - src/art.js: individual SVG character/spell illustrations and lantern geometry.
+- src/hero-portraits.js: original Keeper and Moonwarden miniatures in engraved SVG frames.
 - src/cards-view.js: consistent card faces and keyword explanations.
 - src/scenery.js: sky, mountains, table, lantern strings, water and embers.
 - src/render.js: title, mulligan, table, help and result screens.
