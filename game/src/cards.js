@@ -27,7 +27,7 @@ const rows = [
  ['Moonlight Seer','Star',3,2,3,'Ward','Gain 2 shield.',1,'seer'],
  ['Nova Dragon','Star',7,7,6,'Ward','',1,'dragon']
 ];
-export const POOL = rows.map(([name,suit,cost,atk,hp,keywords,text,copies,art],id)=>({id,name,suit,cost,atk,hp,keywords,text,copies,art,type:hp?'creature':'spell',rarity:cost>=6?'legendary':cost>=4?'epic':cost>=3?'rare':'common'}));
+export const POOL = rows.map(([name,suit,cost,atk,hp,keywords,text,copies,art],id)=>({id,name,suit,cost,atk,hp,keywords,text,flavour:`${name} carries a secret the lanterns remember.`,copies,art,type:hp?'creature':'spell',rarity:cost>=6?'legendary':cost>=4?'epic':cost>=3?'rare':'common'}));
 export const cardByName = name => POOL.find(c=>c.name===name);
 export const has = (card, keyword) => card.keywords.includes(keyword);
 export function createDeck(side){return POOL.flatMap(c=>Array.from({length:c.copies},(_,i)=>({...c,uid:side+'-'+c.id+'-'+i})));}
