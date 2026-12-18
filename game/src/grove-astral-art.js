@@ -5,13 +5,16 @@ export function thornCardIllustration(art,uid){
  const scenes={cub:brambleCubScene,dryad:thornDryadScene,growth:wildGrowthScene,warden:vineWardenScene,treant:elderTreantScene};
  return `<svg class="illustration" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
-  <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="#081e26"/><stop offset="1" stop-color="#629473"/></linearGradient>
+  <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="#041a25"/><stop offset=".55" stop-color="#214c4e"/><stop offset="1" stop-color="#7b9e76"/></linearGradient>
   <linearGradient id="${id}-leaf" x2=".8" y2="1"><stop stop-color="#d6ed99"/><stop offset=".4" stop-color="#6cb771"/><stop offset="1" stop-color="#205648"/></linearGradient>
-  <linearGradient id="${id}-bark" x2="1" y2=".4"><stop stop-color="#b7a477"/><stop offset=".42" stop-color="#74684b"/><stop offset="1" stop-color="#293f35"/></linearGradient>
-  <linearGradient id="${id}-moss" x2=".5" y2="1"><stop stop-color="#a4c87e"/><stop offset="1" stop-color="#2d654e"/></linearGradient>
+  <linearGradient id="${id}-bark" x2="1" y2=".4"><stop stop-color="#e6cd92"/><stop offset=".3" stop-color="#a58b5b"/><stop offset=".5" stop-color="#655c3c"/><stop offset="1" stop-color="#183b34"/></linearGradient>
+  <linearGradient id="${id}-moss" x2=".5" y2="1"><stop stop-color="#d9ec99"/><stop offset=".35" stop-color="#8dbc69"/><stop offset=".65" stop-color="#43815a"/><stop offset="1" stop-color="#153c38"/></linearGradient>
   <radialGradient id="${id}-glow"><stop stop-color="#fff6bc" stop-opacity=".9"/><stop offset=".35" stop-color="#dcf9a1" stop-opacity=".4"/><stop offset="1" stop-color="#a9ed9b" stop-opacity="0"/></radialGradient>
  </defs>
  <rect width="160" height="116" fill="${paint('sky')}"/>
+ <path d="M5 0h9l6 81H9zm32 0h5l-1 76h-7zm75 0h5l9 82h-9zm31 0h8l-5 82h-7z" fill="#112f35" opacity=".5"/>
+ <path d="M38 0h22L32 99H7zm59 0h14L84 99H67z" fill="#dcf4b0" opacity=".06"/>
+ <path d="M0 89q40-21 80-7t80-5v39H0z" fill="#1d4e41" opacity=".55"/>
  <g stroke-linecap="round" stroke-linejoin="round">${scenes[art](paint)}</g>
  <path d="M0 116v-12l6 6 4-16 5 17 8-7-3 12m140 0v-15l-6 8-3-18-5 20-9-7 4 12" fill="#092d2c"/>
  </svg>`;
@@ -93,7 +96,18 @@ function elderTreantScene(paint){
  <path d="M79 57l-6 13 11-1m-17 4 13 6 14-9" fill="none" stroke="#223e30" stroke-width="2.5"/>
  <path d="M43 37q-6 17 3 20m68-18q12 18 5 29m9-33q-3 16 5 22" fill="none" stroke="#83b67a" stroke-width="2"/>
  <circle cx="97" cy="22" r="17" fill="${paint('glow')}"/><path d="M92 15h10l2 4-2 12H92l-2-12z" fill="#f9e7a0" stroke="#b4aa68"/><path d="M97 15v-5m0 9v10" stroke="#99a56a"/>
- <path d="M17 102v-7m-5 0q5-9 11 0zm127 8v-8m-5 0q5-9 11 0z" fill="#deb77e" stroke="#e6d39b"/>`;
+ <path d="M17 102v-7m-5 0q5-9 11 0zm127 8v-8m-5 0q5-9 11 0z" fill="#deb77e" stroke="#e6d39b"/>
+ <!-- Bark planes, clustered canopy shadows and a living amber heart. -->
+ <path d="M60 46l5 2-5 17 9 16-7 19-12 7 9-14 2-11-7-18zM91 42l7 1-3 22 9 25 20 13-16-5-19-29z" fill="#e3c68a" opacity=".62"/>
+ <path d="M70 83l8-4 6 6-7 13-5 5 3-13zM107 53l9 4 14 31-13-16-8-9z" fill="#132f2c"/>
+ <path d="M25 34q9 11 24 0 10 12 23 4 12 12 24-2 13 15 28 2l17-6-7 10-15 1-14 8-14-10-20 5-19-9z" fill="#214e3e"/>
+ <path d="M22 23q4-10 16-7 4-10 17-5m11 1q12-6 22 0m19 8q10-7 19 2" fill="none" stroke="#e0eda5" stroke-width="3"/>
+ <path d="M24 28l12-5-7 8zm20-7 13-5-5 10zm18 7 13-7-3 10zm47-1 12-3-4 8z" fill="#b8d684"/>
+ <path d="M52 49l-12 9-7 19-14 9M60 48l-4 16 8 18m-10 22-13 7m62-64 15 10" fill="none" stroke="#dcdfa5" stroke-width="2"/>
+ <path d="M64 54l8 2m12-1 8-3" stroke="#fff6b8" stroke-width="2.5"/>
+ <circle cx="80" cy="85" r="18" fill="${paint('glow')}"/>
+ <path d="M80 77l5 7-5 9-5-9z" fill="#344c32" stroke="#b5b878"/><path d="M80 80l2 4-2 5-2-5z" fill="#fff2ab"/>
+ <path d="M22 65l3-4m111-7 2-5M42 96l2-4" stroke="#ecf7b8" stroke-width="2"/>`;
 }
 
 export function starCardIllustration(art,uid){
@@ -101,13 +115,18 @@ export function starCardIllustration(art,uid){
  const scenes={pupil:starPupilScene,sprite:cometSpriteScene,aegis:astralAegisScene,seer:moonlightSeerScene,dragon:novaDragonScene};
  return `<svg class="illustration" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
-  <linearGradient id="${id}-sky" x2=".25" y2="1"><stop stop-color="#111936"/><stop offset=".6" stop-color="#504574"/><stop offset="1" stop-color="#95778b"/></linearGradient>
-  <linearGradient id="${id}-robe" x2="1" y2=".7"><stop stop-color="#b0a6e6"/><stop offset=".45" stop-color="#6465a6"/><stop offset="1" stop-color="#2b365e"/></linearGradient>
+  <linearGradient id="${id}-sky" x2=".25" y2="1"><stop stop-color="#080f29"/><stop offset=".6" stop-color="#34345d"/><stop offset="1" stop-color="#8e6b95"/></linearGradient>
+  <linearGradient id="${id}-robe" x2="1" y2=".7"><stop stop-color="#e3dcff"/><stop offset=".3" stop-color="#a39bdc"/><stop offset=".5" stop-color="#6366a9"/><stop offset="1" stop-color="#18284f"/></linearGradient>
   <linearGradient id="${id}-gold" x2="1" y2="1"><stop stop-color="#fff4bc"/><stop offset=".45" stop-color="#e5be6b"/><stop offset="1" stop-color="#9c795c"/></linearGradient>
   <linearGradient id="${id}-comet" x2="1" y2="0"><stop stop-color="#8c9ee6" stop-opacity="0"/><stop offset=".6" stop-color="#c5a6e4"/><stop offset="1" stop-color="#fff3ba"/></linearGradient>
+  <linearGradient id="${id}-wing" x2=".3" y2="1"><stop stop-color="#c5b8f2"/><stop offset=".45" stop-color="#7a79bd"/><stop offset="1" stop-color="#263359"/></linearGradient>
+  <radialGradient id="${id}-nebula"><stop stop-color="#b6b0f6" stop-opacity=".32"/><stop offset=".55" stop-color="#797dd4" stop-opacity=".13"/><stop offset="1" stop-color="#797dd4" stop-opacity="0"/></radialGradient>
   <radialGradient id="${id}-glow"><stop stop-color="#fff8d2" stop-opacity=".95"/><stop offset=".3" stop-color="#f3d695" stop-opacity=".4"/><stop offset="1" stop-color="#c9a7ed" stop-opacity="0"/></radialGradient>
  </defs>
  <rect width="160" height="116" fill="${paint('sky')}"/>
+ <ellipse cx="78" cy="45" rx="79" ry="55" fill="${paint('nebula')}"/>
+ <path d="M0 78Q52-5 160 29M0 88Q63 4 160 38" fill="none" stroke="#b6a6dc" opacity=".14" stroke-width="2"/>
+ <path d="M0 94l22-18 23 13 25-11 31 12 27-19 32 13v32H0z" fill="#172345" opacity=".6"/>
  <path d="M15 18l2-4 2 4-2 4zm121 31 2-4 2 4-2 4zM44 8l1-3 1 3-1 3z" fill="#f4e1ab"/><g fill="#d8d5f5"><circle cx="30" cy="39" r="1"/><circle cx="119" cy="12" r="1.2"/><circle cx="149" cy="78" r="1"/><circle cx="9" cy="65" r="1"/></g>
  <g stroke-linecap="round" stroke-linejoin="round">${scenes[art](paint)}</g>
  </svg>`;
@@ -164,7 +183,16 @@ function moonlightSeerScene(paint){
  <path d="M75 53l-6 10 12 5m12-14 10 9-9 6" fill="none" stroke="#b7a5d4" stroke-width="5"/>
  <circle cx="88" cy="63" r="18" fill="${paint('glow')}"/><circle cx="88" cy="63" r="9" fill="#e5e6ee" stroke="#fff2c8"/><path d="M84 57q11 0 8 11-9 4-8-11z" fill="#969dcc"/><path d="M78 69q9 5 19-1" fill="none" stroke="#e9d3a5" stroke-width="2"/>
  <path d="M118 16l-7 25 22 13-7 22" fill="none" stroke="#e4ce9e" opacity=".65"/><g fill="#fff2b8"><circle cx="118" cy="16" r="2"/><circle cx="111" cy="41" r="2"/><circle cx="133" cy="54" r="2"/><path d="M126 70l2 5 5 2-5 1-2 6-2-6-5-1 5-2z"/></g>
- <path d="M20 111h29m53-6h22m-60 4h18" stroke="#ccb7d2" opacity=".5"/>`;
+ <path d="M20 111h29m53-6h22m-60 4h18" stroke="#ccb7d2" opacity=".5"/>
+ <!-- Moon-facing cloth folds frame a bright, dimensional scrying orb. -->
+ <path d="M69 40q2-16 16-21l-8 13-6 11zM72 51l6 4-9 20 12 9-17-5q0-16 8-28z" fill="#e4dcfa" opacity=".75"/>
+ <path d="M90 49l6 7 6 20 8 6-16 2-7-10z" fill="#25325c"/>
+ <path d="M68 40q1-18 17-22M71 51l-8 20 1 7m9 2 10 5m13-2 13-1" fill="none" stroke="#fff0c7" stroke-width="1.8"/>
+ <path d="M81 33l5-8 6 9-7-3z" fill="#f9e8ca"/>
+ <circle cx="88" cy="63" r="22" fill="${paint('glow')}"/><circle cx="88" cy="63" r="8.5" fill="${paint('robe')}" stroke="#e8e4ff"/>
+ <path d="M87 55a8 8 0 1 0 8 12q-12 1-8-12z" fill="#fff8da"/><circle cx="91" cy="60" r="1.8" fill="#fffdee"/>
+ <path d="M41 40q-10 38 22 52M49 24l9-9m-5 74 5 3" fill="none" stroke="#fff9d8" stroke-width="2"/>
+ <path d="M103 46l2 4 4 1-4 1-2 5-1-5-4-1 4-1z" fill="#f2e6ff"/>`;
 }
 
 function novaDragonScene(paint){
@@ -179,5 +207,16 @@ function novaDragonScene(paint){
  <path d="M93 20l-5-13 14 10m8-2 5-12 3 15" fill="#dddbef" stroke="#f3dba9"/><path d="M106 22l9 1-6 5z" fill="#303358"/><path d="M117 30l9-4m-33 11-8 5m6 4-8 4m7 5-6 6" fill="none" stroke="#fff1bb" stroke-width="2"/>
  <path d="M86 73l-11-9-9 4m36 12 19 2 5-6m-6 6 7 4M73 63l-2-4m-3 8-4-3" fill="none" stroke="#d9c3dd" stroke-width="3"/>
  <path d="M130 23l5 5 17-2-6 6 12 5-23-2-7-6z" fill="#fff0b8"/><path d="M142 30l4 1m-5-17 2 2M15 77l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffedb1"/>
- <path d="M0 116l18-8 20 6 15-5 14 7m38 0 18-9 18 5 19-12v16z" fill="#202b4c"/>`;
+ <path d="M0 116l18-8 20 6 15-5 14 7m38 0 18-9 18 5 19-12v16z" fill="#202b4c"/>
+ <!-- Translucent wing panels, plated belly and a luminous throat. -->
+ <path d="M24 22l22 20 17 29-30-16 7-9zM136 15l-27 33-6 20 31-17-8-16z" fill="${paint('wing')}"/>
+ <path d="M28 25l18 17 13 23-17-16zM133 20l-23 29-5 14 18-18z" fill="#c8c6f2" opacity=".4"/>
+ <path d="M20 17q33 15 54 45m68-53q-35 12-49 45M24 22l22 20 17 29m73-56-27 33-6 20" fill="none" stroke="#f0ddff" stroke-width="2"/>
+ <path d="M23 89q26-13 46-4 24 8 31-5 8-14-10-24-17-12-7-29" fill="none" stroke="#b8c8f7" stroke-width="2.5"/>
+ <path d="M91 32l6 3m-7 3 6 3m-5 4 7 2m-4 5 7 1m-2 5 7 1m-1 5 6-1m-3 7 5-1m-5 7 4 2m-9 4 4 3m-11 0 1 4m-10-3v4m-10-5-1 4m-9-6-1 4" fill="none" stroke="#6d5682" stroke-width="1.5"/>
+ <path d="M92 23l10-9 11 4-13 2-6 8z" fill="#fff5ca"/><path d="M102 30l18-3-12 5-7 9-7-7z" fill="#bb926c"/>
+ <path d="M98 17l-8-9 3 10m20-2 3-11M87 73l-11-8-8 3" fill="none" stroke="#f5e4ff" stroke-width="2"/>
+ <circle cx="111" cy="24" r="11" fill="${paint('glow')}"/><path d="M106 22l9 1-6 4z" fill="#faffdc"/>
+ <circle cx="138" cy="30" r="22" fill="${paint('glow')}"/><path d="M128 28l13 2 10-1-7 4 11 3-19-3z" fill="#fffde4"/>
+ <path d="M47 90l7-1m5 1 5 1m6-1 5 2m20-31 3 3" stroke="#e1dcff" stroke-width="1.5"/>`;
 }

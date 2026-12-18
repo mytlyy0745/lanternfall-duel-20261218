@@ -4,11 +4,13 @@ export function emberCardIllustration(art,uid){
  const scenes={imp:cinderImpScene,archer:sparkArcherScene,duelist:flameDuelistScene,meteor:meteorLanternScene,phoenix:phoenixHeraldScene};
  return `<svg class="illustration" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
-  <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="#151d39"/><stop offset=".55" stop-color="#783d51"/><stop offset="1" stop-color="#e48250"/></linearGradient>
+  <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="#080f2b"/><stop offset=".55" stop-color="#482c49"/><stop offset="1" stop-color="#b96953"/></linearGradient>
   <linearGradient id="${id}-copper" x2="1" y2=".8"><stop stop-color="#fff0b5"/><stop offset=".42" stop-color="#eaa15d"/><stop offset=".5" stop-color="#a64135"/><stop offset="1" stop-color="#542a3a"/></linearGradient>
-  <linearGradient id="${id}-cloth" x2=".8" y2="1"><stop stop-color="#f16d4a"/><stop offset=".5" stop-color="#ad3041"/><stop offset="1" stop-color="#47253c"/></linearGradient>
+  <linearGradient id="${id}-cloth" x2=".8" y2="1"><stop stop-color="#ffb373"/><stop offset=".3" stop-color="#e85e48"/><stop offset=".55" stop-color="#a32e46"/><stop offset="1" stop-color="#301b38"/></linearGradient>
   <linearGradient id="${id}-fire" x2=".2" y2="1"><stop stop-color="#fff7be"/><stop offset=".4" stop-color="#ffc96c"/><stop offset="1" stop-color="#e45135"/></linearGradient>
   <radialGradient id="${id}-glow"><stop stop-color="#ffe6a0" stop-opacity=".8"/><stop offset=".4" stop-color="#ff9a4c" stop-opacity=".3"/><stop offset="1" stop-color="#ef6842" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${id}-aura"><stop stop-color="#ffbc72" stop-opacity=".5"/><stop offset=".5" stop-color="#e75b53" stop-opacity=".22"/><stop offset="1" stop-color="#8b3755" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}-feather" x2=".2" y2="1"><stop stop-color="#fffbd2"/><stop offset=".35" stop-color="#ffe2a0"/><stop offset=".65" stop-color="#ee8b50"/><stop offset="1" stop-color="#952d48"/></linearGradient>
  </defs>
  <rect width="160" height="116" fill="${paint('sky')}"/>
  <circle cx="127" cy="24" r="28" fill="${paint('glow')}"/><circle cx="127" cy="24" r="13" fill="#fce3ae"/>
@@ -18,6 +20,9 @@ export function emberCardIllustration(art,uid){
  <path d="M0 91V80l23-15 21 16 15-8 24 15 21-12 22 9 19-16 15 9v38H0z" fill="#282c3e"/>
  <path d="M1 80l22-15 21 16m16-8 23 15m43-3 19-16 15 9" fill="none" stroke="#cd8064" stroke-width="1.5"/>
  <path d="M12 84v7m8-10v7m16-1v6m68-8v6m46-9v7" stroke="#ffc777" stroke-width="3" opacity=".7"/>
+ <ellipse cx="80" cy="54" rx="69" ry="58" fill="${paint('aura')}"/>
+ <path d="M5 65l9-31 5 30m121 0 7-38 8 37" fill="#171e36" opacity=".65"/>
+ <path d="M7 97q72-24 147 0" fill="none" stroke="#ee956c" opacity=".25"/>
  <g stroke-linecap="round" stroke-linejoin="round">${scenes[art](paint)}</g>
  <path d="M0 113l22-6 25 5 22-3 26 4 37-7 28 5v5H0z" fill="#182431"/>
  <path d="M16 47l2-4 1 4-2 3zm23 22 2-5 1 4-2 3zm99-10 2-4 1 4-2 3zM28 99l2-4 1 3-2 4zm95 3 2-5 1 4-2 3z" fill="#ffd187"/>
@@ -69,7 +74,16 @@ function flameDuelistScene(paint){
  <path d="M108 42l21-32-8 36z" fill="#fff1bd" stroke="#e5a264"/><path d="M105 35l14 9m-8-7-5 10" stroke="#f6c879" stroke-width="2.5"/>
  <path d="M43 71L24 94l23-17z" fill="#ffd28d"/><path d="M37 69l10 10" stroke="#f4c082" stroke-width="2"/>
  <path d="M114 33q-5-14 9-26-3 12 6 16m-99 67q-8-9 2-18" fill="none" stroke="#ff975a" stroke-width="2"/>
- <path d="M35 105l19 2m25-8 7 4m22 5 13 1" stroke="#d5966c"/>`;
+ <path d="M35 105l19 2m25-8 7 4m22 5 13 1" stroke="#d5966c"/>
+ <!-- Lit metal planes, cool cloak folds and one white-hot blade. -->
+ <path d="M71 45l8 14-9 5-7-4zm12 13 9-10-7 20z" fill="#ffedb1" opacity=".65"/>
+ <path d="M64 49Q44 60 38 76l17-9-5 17 18-15" fill="#4e2440"/>
+ <path d="M72 43Q50 48 39 71m28-24-6 15M68 21q4-9 12-8m-7 11 4-3" fill="none" stroke="#ffe0a0" stroke-width="2"/>
+ <path d="M91 49l10 7 11-18M87 79l10 20 11 3" fill="none" stroke="#a7c7e4" stroke-width="1.5"/>
+ <path d="M72 71l15 2-7 5z" fill="#ffe7a3"/><path d="M76 30l4 1m3 0 3-1" stroke="#fff1c9"/>
+ <circle cx="120" cy="24" r="25" fill="${paint('glow')}"/>
+ <path d="M111 34l17-23-8 28z" fill="#fffce0"/><path d="M112 27q-1-12 10-20m9 12-3 15" fill="none" stroke="#ffcd80" stroke-width="2"/>
+ <path d="M29 88l8-10m81-30 3 4m16-36 2-5" stroke="#fff0b8" stroke-width="1.5"/>`;
 }
 
 function meteorLanternScene(paint){
@@ -89,7 +103,19 @@ function meteorLanternScene(paint){
  </g>
  <path d="M20 100l18-7m-1 15 13-6m44-9 17 10m-13-23 14 4" stroke="#ffd186" stroke-width="2"/>
  <path d="M18 116V99l18 7 19-4 16 9 21-8 22 6 24-12 22 8v11" fill="#242b3b" stroke="#d77c55"/>
- <path d="M28 109h8m70 5h10m25-9h8" stroke="#f8b56b"/>`;
+ <path d="M28 109h8m70 5h10m25-9h8" stroke="#f8b56b"/>
+ <!-- Glass has a luminous core; the cage keeps its dark, readable edges. -->
+ <g transform="rotate(34 68 71)">
+ <path d="M56 56h24l-2 30H58z" fill="#fff1b0"/><path d="M57 57h8v28h-6z" fill="#fffde5"/>
+ <path d="M74 56h6l-2 30h-5z" fill="#e9803f"/>
+ <path d="M56 55h24m-12 0v32m-10-24h20m-20 16h20" fill="none" stroke="#773d39" stroke-width="1.8"/>
+ <path d="M53 49h29M52 91h32M61 44q7-8 13 0" fill="none" stroke="#fff6cb" stroke-width="2"/>
+ <circle cx="65" cy="69" r="19" fill="${paint('glow')}"/><path d="M63 73q-3-4 3-12-1 7 4 9l-3 7z" fill="#fffef0"/>
+ </g>
+ <path d="M93 36L127 0h8L100 38 87 48z" fill="#fff7ca" opacity=".85"/>
+ <path d="M41 79q-13-17 8-35l-3 15m40 32q18-17 5-30" fill="none" stroke="#ffe5a2" stroke-width="2.5"/>
+ <ellipse cx="69" cy="103" rx="37" ry="6" fill="${paint('glow')}"/>
+ <path d="M24 89l5-5m71-12 9 1M41 31l3-5m77 38 4-5" stroke="#fff1b3" stroke-width="2"/>`;
 }
 
 function phoenixHeraldScene(paint){
@@ -104,5 +130,14 @@ function phoenixHeraldScene(paint){
  <path d="M90 42l14 5-15 3z" fill="#e99751"/><path d="M84 40l5 1" stroke="#542b3d" stroke-width="2"/>
  <path d="M71 83l-6 7m25-7 6 7m-33 0h6m24 0h6" fill="none" stroke="#ffe0a0" stroke-width="2"/>
  <path d="M15 11l4 8M7 38l8 5m130-32-4 8m12 19-8 5M42 19l3 8m71-8-3 8" stroke="#ffbf75" stroke-width="1.5"/>
- <path d="M9 105q17-7 30-3m82 0q17-7 30 2" fill="none" stroke="#f7b46f" opacity=".65"/>`;
+ <path d="M9 105q17-7 30-3m82 0q17-7 30 2" fill="none" stroke="#f7b46f" opacity=".65"/>
+ <!-- Overlapping flight feathers give the wings thickness at small sizes. -->
+ <path d="M15 23Q47 34 70 68L55 57 25 32l14 22-10-8 17 22-9-7 26 21Q26 66 15 23zM145 23q-32 11-55 45l15-11 30-25-14 22 10-8-17 22 9-7-26 21q37-16 48-59z" fill="${paint('feather')}"/>
+ <path d="M25 33l34 28M33 49l27 18m-17-6 20 13m72-41-34 28m26-12-27 18m17-6-20 13" fill="none" stroke="#a74542" stroke-width="1.6"/>
+ <path d="M13 21Q45 32 66 58m81-37q-32 11-53 37" fill="none" stroke="#fff7ce" stroke-width="2.5"/>
+ <path d="M54 91l17-7-15 19 15-10-4 15m39-17-17-7 15 19-15-10 4 15" fill="none" stroke="#ffb76b" stroke-width="2"/>
+ <path d="M80 43q-8 17-4 27l6 10 4-11-4-11 4-12" fill="#fffbd2"/>
+ <path d="M87 50q-4 10 4 21l-10 20 2-12 3-9-4-13z" fill="#c75540"/>
+ <circle cx="80" cy="61" r="20" fill="${paint('glow')}"/><path d="M80 53l3 9-3 10-3-10z" fill="#ffffe3"/>
+ <path d="M84 40l4 1" stroke="#fffde2" stroke-width="1.8"/>`;
 }

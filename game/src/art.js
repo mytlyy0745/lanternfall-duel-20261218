@@ -1,4 +1,4 @@
-// art.js — Game module.
+// Original Tide card paintings and suit dispatch. Broad value planes survive thumbnail scale.
 import {thornCardIllustration,starCardIllustration} from './grove-astral-art.js';
 import {emberCardIllustration} from './ember-art.js';
 export function cardIllustration(c,uid='art'){
@@ -13,13 +13,15 @@ function tideCardIllustration(art,uid){
  const scenes={squire:tideSquireScene,oracle:mistOracleScene,current:deepCurrentScene,knight:waveKnightScene,leviathan:leviathanLanternScene};
  return `<svg class="illustration" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
-  <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="#071a32"/><stop offset="1" stop-color="#487d91"/></linearGradient>
+  <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="#040d23"/><stop offset=".55" stop-color="#173c60"/><stop offset="1" stop-color="#548d9a"/></linearGradient>
   <linearGradient id="${id}-water" x2=".25" y2="1"><stop stop-color="#3a9ca9"/><stop offset=".45" stop-color="#15546d"/><stop offset="1" stop-color="#061e36"/></linearGradient>
   <linearGradient id="${id}-steel" x2="1" y2=".7"><stop stop-color="#e0f9ea"/><stop offset=".4" stop-color="#8ccdd0"/><stop offset=".48" stop-color="#3b809c"/><stop offset="1" stop-color="#19485f"/></linearGradient>
-  <linearGradient id="${id}-cloak" x2="1" y2="1"><stop stop-color="#2bbfbc"/><stop offset="1" stop-color="#103b64"/></linearGradient>
+  <linearGradient id="${id}-cloak" x2="1" y2="1"><stop stop-color="#84f3de"/><stop offset=".3" stop-color="#248c9c"/><stop offset=".62" stop-color="#174969"/><stop offset="1" stop-color="#081c3d"/></linearGradient>
   <linearGradient id="${id}-wave" x2=".7" y2="1"><stop stop-color="#bcffe2"/><stop offset=".25" stop-color="#53c7c6"/><stop offset=".65" stop-color="#177a98"/><stop offset="1" stop-color="#123457"/></linearGradient>
   <radialGradient id="${id}-glow"><stop stop-color="#fff6c1" stop-opacity=".85"/><stop offset=".38" stop-color="#a7ffe3" stop-opacity=".32"/><stop offset="1" stop-color="#70ead9" stop-opacity="0"/></radialGradient>
   <radialGradient id="${id}-pearl" cx=".35" cy=".3"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#eaffc9"/><stop offset="1" stop-color="#4ccac7"/></radialGradient>
+  <radialGradient id="${id}-aura"><stop stop-color="#80ffed" stop-opacity=".5"/><stop offset=".5" stop-color="#3aa9d0" stop-opacity=".22"/><stop offset="1" stop-color="#1761a3" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}-shield" x2="1" y2=".7"><stop stop-color="#58bec8"/><stop offset=".48" stop-color="#1d6a88"/><stop offset=".5" stop-color="#123959"/><stop offset="1" stop-color="#071e3b"/></linearGradient>
   <clipPath id="${id}-reflection"><path d="M0 92h160v24H0z"/></clipPath>
  </defs>
  <rect width="160" height="116" fill="${paint('sky')}"/>
@@ -27,6 +29,9 @@ function tideCardIllustration(art,uid){
  <path d="M2 52l17-8 13 4 12-12 14 14 20-9 17 10 17-5 19 7 29-11v27H0z" fill="#163c53"/>
  <path d="M0 59q37-7 79 0t81-2v59H0z" fill="${paint('water')}"/>
  <path d="M119 63h12m-17 6h21m-19 7h20m-23 8h27m-30 9h33m-39 12h42" stroke="#c5f4d8" stroke-width="1.6" opacity=".4"/>
+ <path d="M0 15q34-12 64 3t96-5M0 35q24-8 46-2m60 10 54-9" fill="none" stroke="#6caec3" stroke-width="2" opacity=".18"/>
+ <ellipse cx="79" cy="47" rx="66" ry="53" fill="${paint('aura')}"/>
+ <path d="M27 7l22 64L84 6z" fill="#b3ffeb" opacity=".045"/>
  <g stroke-linecap="round" stroke-linejoin="round">${scenes[art](paint,id)}</g>
  <path d="M3 106h20m8 4h18m61 1h17m10-10h18M6 70h13m124-5h12" fill="none" stroke="#9cddd1" opacity=".5"/>
  </svg>`;
@@ -49,8 +54,13 @@ function tideSquireScene(paint,id){
  <path d="M91 47l12 13 8-5" fill="none" stroke="#82bbbf" stroke-width="7"/><path d="M110 18v76" stroke="#d9bd7c" stroke-width="2.5"/>
  <path d="M110 9l-5 12 5 6 5-6z" fill="#e8f9d5"/><circle cx="110" cy="35" r="15" fill="${paint('glow')}"/>
  <path d="M114 28h9l2 4-2 10h-8l-2-10z" fill="#ffe8a0" stroke="#9c894c"/><path d="M119 28v-5h-9m9 8v8" fill="none" stroke="#c3a866"/>
- <path d="M48 48l25-5 3 29-17 15-17-19z" fill="#143c61" stroke="#c8e7cf" stroke-width="2"/>
- <path d="M47 62q8-11 18-3l-5 1q-8-1-8 7 9-7 18 1l-10 10-11-9" fill="#74d6d2"/><path d="M48 51l19-4" stroke="#ead197"/>`;
+ <path d="M48 48l25-5 3 29-17 15-17-19z" fill="${paint('shield')}" stroke="#c8e7cf" stroke-width="2"/>
+ <path d="M47 62q8-11 18-3l-5 1q-8-1-8 7 9-7 18 1l-10 10-11-9" fill="#74d6d2"/><path d="M48 51l19-4" stroke="#ead197"/>
+ <path d="M72 46l8 13-8 7zm10 12 9-11-4 19-5 2z" fill="#e0ffef" opacity=".55"/>
+ <path d="M57 45Q43 59 43 75l10-10 6-17m29 24 6 16 8 3" fill="none" stroke="#102d4b" stroke-width="3"/>
+ <path d="M73 24l7-5 9 4M70 45l-2 18M49 49l-5 18 13 15M105 20l5-11" fill="none" stroke="#e2fff3" stroke-width="2"/>
+ <path d="M58 50l3 6m-4 17 3 4m17-47h4" stroke="#fff4ba" stroke-width="1.7"/>
+ <circle cx="119" cy="34" r="18" fill="${paint('glow')}"/><path d="M117 31h4v8h-4z" fill="#fffde2"/>`;
  return `<path d="M0 44l17-5v-9h12v10l9 4v20H0z" fill="#0b2b43"/><path d="M20 33v12" stroke="#a2d5ce" opacity=".5"/>
  <path d="M0 87l30-6 14 9 17-2 8 9-37 7H0z" fill="#0b2c41"/><path d="M6 88l22-4 13 8m-10 7 19-5" fill="none" stroke="#54898e"/>
  ${tideSubjectReflection(subject,id)}
@@ -103,8 +113,15 @@ function waveKnightScene(paint,id){
  <path d="M77 13Q91-2 109 11L96 9l6 8-18-3" fill="#70d6d0"/>
  <path d="M95 44l12 10 9-9" fill="none" stroke="#8fc9cc" stroke-width="8"/><path d="M110 82l15-63" stroke="#e2d699" stroke-width="3"/>
  <path d="M125 7l-6 19 5 8 7-6 2-16-5 9-2-3z" fill="#ddffed"/><path d="M118 35l11 3" stroke="#a6e1d4" stroke-width="2"/>
- <path d="M43 46l22-7 7 29-16 16-18-15z" fill="#145574" stroke="#d0ecd5" stroke-width="2"/>
- <path d="M43 61q10-10 20 0l-5-1q-9 1-10 9 6-4 13-1l-6 8-10-8" fill="#a4ede0"/><path d="M45 48l15-5" stroke="#e5ce8b"/>`;
+ <path d="M43 46l22-7 7 29-16 16-18-15z" fill="${paint('shield')}" stroke="#d0ecd5" stroke-width="2"/>
+ <path d="M43 61q10-10 20 0l-5-1q-9 1-10 9 6-4 13-1l-6 8-10-8" fill="#a4ede0"/><path d="M45 48l15-5" stroke="#e5ce8b"/>
+ <path d="M67 43l7 5-6 12zm15 9 8-8-5 16-7 8zM69 20l10-6-3 10z" fill="#edfff2" opacity=".7"/>
+ <path d="M86 39l10 6-7 17-4 2zM61 83l13-17 4 7-14 17z" fill="#102e4e" opacity=".7"/>
+ <path d="M93 42l14 11 8 13-15-9M47 51l7-3-7 14 5 11-9-6z" fill="#83e6df" opacity=".4"/>
+ <path d="M68 21l12-10 12 6M65 42l-4 21M44 47l-6 22 16 13M58 86l-10 5" fill="none" stroke="#dbfff2" stroke-width="2.4"/>
+ <path d="M74 28h6m5 0h4" stroke="#a8ffec" stroke-width="2"/>
+ <circle cx="125" cy="22" r="23" fill="${paint('glow')}"/><path d="M125 9l-5 17 4 5m-3 8-7 29" fill="none" stroke="#f4ffe8" stroke-width="2"/>
+ <path d="M77 50l4 4 5-5-5 12z" fill="#79e8dc"/><circle cx="81" cy="55" r="2" fill="#f0ffe6"/>`;
  return `<path d="M0 55l17-10 8 13 17-7 9 10H0zm132-4 8-11 20 8v14h-28z" fill="#10344d"/>
  <path d="M0 98q19 4 33-14t32-8q-11 2-9 12 15 14 43 5t61-5v28H0z" fill="${paint('wave')}"/>
  ${tideSubjectReflection(subject,id)}
