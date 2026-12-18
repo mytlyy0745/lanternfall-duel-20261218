@@ -10,7 +10,7 @@ if(!process.argv.includes('--worker')){
 }else{
  const mode=process.argv.at(-1),nodes=new Map(),listeners=new Map(),timers=new Map();let now=0,id=0,storageReads=0;
  class Element{
-  constructor(name){this.name=name;this.dataset={};this.style={};this.innerHTML='';this.textContent='';this.children=[];this.offsetWidth=1280;this.offsetHeight=720;this.events=new Map();this.classes=new Set();this.classList={add:(x)=>this.classes.add(x),remove:(x)=>this.classes.delete(x),contains:x=>this.classes.has(x)};}
+  constructor(name){this.name=name;this.dataset={};this.style={setProperty(){}};this.innerHTML='';this.textContent='';this.children=[];this.offsetWidth=1280;this.offsetHeight=720;this.events=new Map();this.classes=new Set();this.classList={add:(x)=>this.classes.add(x),remove:(x)=>this.classes.delete(x),contains:x=>this.classes.has(x)};}
   addEventListener(t,f){this.events.set(t,f);}setAttribute(){}querySelector(){return null;}querySelectorAll(){return [];}append(n){this.children.push(n);}replaceChildren(){this.children=[];}remove(){}focus(){document.activeElement=this;}getBoundingClientRect(){return{left:0,top:0,width:1280,height:720};}
  }
  for(const id of ['stage','app','scenery','effects','toast','mute'])nodes.set(id,new Element(id));const body=new Element('body');

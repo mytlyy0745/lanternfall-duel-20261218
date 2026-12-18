@@ -92,6 +92,7 @@ function resonancePlanScore(s,side,a,next){
 
 function scoreAction(s,side,a,base){
  const next=structuredClone(s);performAction(next,side,a);
+ const c=actionCard(s,side,a);
  let score=evaluatePosition(next,side)-base;
  if(a.type==='attack')score+=tradeScore(s,side,a,next);
  else{
@@ -108,7 +109,6 @@ function scoreAction(s,side,a,base){
    if(target&&has(target,'Guard')&&!next.players[other(side)].board.some(x=>has(x,'Guard')))
     score+=Math.min(5,s.players[side].board.filter(x=>x.ready&&!x.attacked).reduce((sum,x)=>sum+x.atk,0)*.65);
   }
-  const c=actionCard(s,side,a);
   if(c?.type==='creature'&&has(c,'Rush'))score+=.7;
   // Balance pass: give situational utility cards enough weight to compete.
   if(c?.name==='Deep Current'&&s.players[side].hp<29)score+=1.35;
