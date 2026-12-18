@@ -766,3 +766,8 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .title .title-links{gap:24px}
 .title .title-links .text-button,.title .title-links>span{font-size:13px;font-weight:800;letter-spacing:1.2px;text-shadow:0 2px 5px #000}
 .title .title-footer{font-size:13px;font-weight:800;letter-spacing:1.8px;text-shadow:0 2px 5px #000}
+/* Round 115: separate result statistics and action rows. */
+.result-screen .result-stats{top:442px}
+.result-screen .result-detail{top:566px;font-size:14px;font-weight:800;line-height:20px}
+.result-screen .result-button{top:604px;height:50px}
+.result-screen>.text-button{bottom:16px;font-size:12px;line-height:18px}
