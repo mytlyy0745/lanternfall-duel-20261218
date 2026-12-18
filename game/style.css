@@ -833,3 +833,13 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .defeat .result-screen .victory-lantern-row span{filter:grayscale(1) brightness(.75);opacity:1;animation:none}
 .victory .result-screen .result-button{background:linear-gradient(#ffe5a0,#eab94e);color:#30200c;border-color:#fff0bf;text-shadow:none}
 .defeat .result-screen .result-button{background:linear-gradient(#38536a,#263e53);color:#f2f7fc;border-color:#a9c6dc;text-shadow:0 1px 2px #07131b}
+
+/* Round 126: table bottom clearance. */
+.table-footer{left:32px;bottom:18px;gap:12px}
+.table-footer .text-button{font-size:13px;line-height:18px;padding:7px 10px}
+.table-footer>span{display:none}
+.player-hand,.shot .player-hand{left:280px;top:502px;width:720px;gap:8px;transform:none}
+.hand-card{flex:0 1 106px;min-width:0}
+.player-hand .hand-card .card{margin-left:0;width:100%}
+.shot .hand-card.is-selected{flex-basis:128px}
+.hand-label{left:280px;top:480px}
