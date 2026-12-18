@@ -896,3 +896,25 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .shot .hand-card.is-selected .card-rules span{font-size:11px;line-height:1.12;padding:3px 5px}
 .shot .resonance-line:before{content:'SUIT RESONANCE';position:absolute;top:-16px;left:50%;transform:translateX(-50%);color:#ffe3a0;font-size:9px;font-weight:800;letter-spacing:1.7px;text-shadow:0 0 8px #ffd76a}
 .shot .resonance-medallion .suit-slot.lit{box-shadow:0 0 14px color-mix(in srgb,var(--suit),transparent 20%),inset 0 0 12px color-mix(in srgb,var(--suit),transparent 68%)}
+
+/* Round 87 — turn the title into a lantern festival poster. */
+.title .night-sky{background:radial-gradient(ellipse at 50% 38%,#28556555,transparent 48%),linear-gradient(180deg,#08162b 0%,#102d42 55%,#071c2a 100%)}
+.title .moon{left:960px;top:48px;width:152px;height:152px;background:radial-gradient(circle at 34% 28%,#fff1c7 0 16%,#d7d0ab 43%,#8fa5a0 73%,#536f7a 100%);box-shadow:0 0 0 10px #e8e0bd14,0 0 0 24px #e8e0bd0b,0 0 58px 20px #e5d38c33,inset -18px -12px 25px #17304066}
+.title .moon:before{background:radial-gradient(circle at 24% 35%,#71817d55 0 7%,transparent 8%),radial-gradient(circle at 67% 28%,#657c7b44 0 10%,transparent 11%),radial-gradient(circle at 55% 70%,#71817d55 0 12%,transparent 13%),radial-gradient(circle at 30% 75%,#fff7d633 0 4%,transparent 5%),repeating-radial-gradient(circle at 48% 44%,transparent 0 7px,#ffffff0b 8px 9px)}
+.title .festival-town{opacity:1;filter:drop-shadow(0 -8px 14px #020b14)}
+.title .town-far{opacity:.9;filter:saturate(.78) brightness(.86)}
+.title .town-near{opacity:1;transform:translateY(20px) scaleY(1.12);transform-origin:bottom}
+.title .mountains-far{top:148px;bottom:184px;background:linear-gradient(180deg,#355866,#132f40 75%);opacity:.72}
+.title .mountains:not(.mountains-far){top:222px;bottom:130px;background:linear-gradient(180deg,#183d4c,#081e2d 72%);clip-path:polygon(0 36%,9% 29%,17% 44%,27% 25%,35% 42%,45% 31%,54% 49%,64% 23%,73% 37%,83% 27%,92% 43%,100% 31%,100% 100%,0 100%)}
+.title .water{height:154px;background:repeating-linear-gradient(0deg,#071724 0 6px,#123341 7px 8px,#071724 10px 15px),linear-gradient(180deg,#154451,#071724 78%);box-shadow:inset 0 12px 24px #020b14aa}
+.title .water:before{left:8%;right:8%;height:145px;top:0;background:repeating-linear-gradient(180deg,#ffd978aa 0 2px,transparent 2px 7px,#f6bc5b66 8px 10px,transparent 11px 17px);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(1px);opacity:.72}
+.title .water:after{left:20%;right:20%;height:140px;background:repeating-linear-gradient(180deg,#fff0ad99 0 2px,transparent 3px 9px,#dca34c66 10px 12px,transparent 13px 20px);transform:perspective(150px) rotateX(58deg);filter:blur(2px);opacity:.85}
+.title .lantern-strings{top:-12px;height:238px;stroke:#d1aa68;stroke-width:2;opacity:.72}
+.title .hanging-lantern{top:-8px!important;opacity:.94;filter:drop-shadow(0 0 18px #f5bd50aa)}
+.title .hanging-lantern:nth-of-type(3),.title .hanging-lantern:nth-of-type(4){top:112px!important}
+.title-name{background:linear-gradient(180deg,#fff0b8,#d6a958);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 3px 0 #5f4428,0 0 22px #f2b94d66,0 8px 35px #000c}
+.title-tagline{top:232px;padding:7px 24px;background:#071b28b8;border-top:1px solid #e4b96855;border-bottom:1px solid #e4b96855}
+.title-fan{top:286px;z-index:4}
+.title-controls{top:520px;z-index:8}
+.title .suit-legend{top:486px;z-index:9}
+.title .suit-legend span{background:#081b27e8;border-color:#d7ad6366;box-shadow:0 3px 10px #0008}
