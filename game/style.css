@@ -135,7 +135,7 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .waves{background:repeating-radial-gradient(ellipse at 0 0,transparent 0 7px,var(--suit) 8px 9px,transparent 10px 15px)}
 .vines{background:repeating-linear-gradient(35deg,transparent 0 8px,var(--suit) 9px 10px,transparent 11px 17px)}
 .sparks{background:repeating-linear-gradient(120deg,transparent 0 10px,var(--suit) 11px 12px,transparent 13px 22px)}
-.card-name{position:absolute;display:grid;place-items:center;z-index:3;background:#302c22ed;color:#fff3d7;font:bold 14px Georgia;white-space:nowrap;text-shadow:1px 1px #000;border-bottom:2px solid var(--suit)}
+.card-name{position:absolute;display:block;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;line-height:20px;z-index:3;background:#302c22ed;color:#fff3d7;font:bold 14px Georgia;white-space:nowrap;text-shadow:1px 1px #000;border-bottom:2px solid var(--suit)}
 .art-window{position:absolute;border:1px solid #726144;background:#163238}
 .art-window:before{content:'';position:absolute;inset:0}
 .illustration{display:block;object-fit:cover}
@@ -437,7 +437,7 @@ to{opacity:.9}}
 .shot .hero-vitals strong{font-size:27px}
 .shot .chronicle{filter:brightness(.82)}
 .shot #scenery .hanging-lantern,.shot #scenery .edge-lantern,.shot #scenery .pagoda{filter:brightness(.78)}
-.shot .board-card .card-name{z-index:5;left:8px;right:8px;padding:0 3px;font-size:12px;letter-spacing:-.25px;white-space:normal;line-height:1.05}
+.shot .board-card .card-name{z-index:5;left:8px;right:8px;padding:0 3px;font-size:12px;letter-spacing:-.25px;white-space:nowrap;line-height:18px}
 .keyword-list strong{color:#e9bd69}
 .intent-banner.intent-lethal{background:linear-gradient(110deg,#8d2027f5,#4b1828f5);box-shadow:0 0 28px #ff3d4b75,inset 0 0 15px #ff77772c;animation:lethal-pulse 1.15s ease-in-out infinite alternate}
 .intent-lethal .intent-icon{color:#fff0b0;text-shadow:0 0 18px #ff253f}
@@ -778,3 +778,11 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .chronicle:not(.expanded) .log-entries{max-height:none}
 .chronicle:not(.expanded) .log-entry{display:none}
 .chronicle:not(.expanded) .log-entry.latest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;font-weight:600;line-height:1.4;margin:0}
+
+/* Round 118: single-line nameplates with cost clearance. */
+.card-name{left:19px;right:19px;font-size:12px;font-weight:900;white-space:nowrap}
+.hand .card-name{left:19px;right:19px;font-size:11.3px}
+.showcase .card-name{font-size:12px}
+.mini .card-name{left:14px;right:14px;line-height:14px}
+.unit .card-name,.shot .unit .card-name{left:17px;right:3px;font-size:10.5px;font-weight:900;line-height:18px;white-space:nowrap;padding:0 1px}
+.unit .card-rules strong{white-space:nowrap;line-height:12px}
