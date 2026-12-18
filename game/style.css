@@ -143,8 +143,8 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .player-hand{position:absolute;left:259px;width:755px;top:575px;display:flex;justify-content:center;gap:0;z-index:10}
 .hand-card{position:relative;flex:0 0 126px;width:126px;transform-origin:50% 100%;transform:translateY(var(--lift)) rotate(var(--angle));transition:transform .23s,filter .2s;animation:deal .38s cubic-bezier(.16,.85,.25,1.2) both;animation-delay:calc(var(--order)*.07s)}
 .hand-card .card{margin-left:-4px}
-.hand-card:hover,.hand-card:focus-visible{transform:translateY(-55px) scale(1.08);z-index:16}
-.hand-card.is-selected{transform:translateY(-46px) rotate(0deg) scale(1.055);z-index:15}
+.hand-card:hover,.hand-card:focus-visible{transform:translateY(-38px) rotate(0deg) scale(1.12);z-index:20;filter:brightness(1.08) drop-shadow(0 9px 9px #0009)}
+.hand-card.is-selected{transform:translateY(-38px) rotate(0deg) scale(1.12);z-index:19;filter:drop-shadow(0 9px 9px #0009)}
 .has-selection .hand-card:not(.is-selected){filter:brightness(.84)}
 .table-footer{position:absolute;left:28px;bottom:11px;display:flex;gap:15px;align-items:center;z-index:12}
 .table-footer>span{font-size:9px;letter-spacing:.7px;color:#899c9f}
@@ -405,8 +405,8 @@ to{opacity:1}
 
 /* First revision: keep the entire hand's number badges inside the stage. */
 .player-hand{top:535px}
-.hand-card.is-selected{transform:translateY(-24px) rotate(0deg) scale(1.04)}
-.hand-card:hover,.hand-card:focus-visible{transform:translateY(-32px) scale(1.05)}
+.hand-card.is-selected{transform:translateY(-38px) rotate(0deg) scale(1.12)}
+.hand-card:hover,.hand-card:focus-visible{transform:translateY(-38px) rotate(0deg) scale(1.12)}
 .hand-label{top:515px}
 .card.hand{--h:169px}
 .hand .card-name{font-size:14px;top:5px;height:24px}
@@ -437,8 +437,8 @@ to{opacity:1}
 .hand-label span{margin-left:130px}
 .player-hand{left:249px;width:750px;top:506px;gap:0}
 .hand-card{flex-basis:124px;width:124px}
-.hand-card.is-selected{transform:translateY(-23px) rotate(0deg) scale(1.04)}
-.hand-card:hover,.hand-card:focus-visible{transform:translateY(-29px) scale(1.05)}
+.hand-card.is-selected{transform:translateY(-38px) rotate(0deg) scale(1.12)}
+.hand-card:hover,.hand-card:focus-visible{transform:translateY(-38px) rotate(0deg) scale(1.12)}
 .hand .card{--h:184px}
 .hand .art-window{height:69px}
 .hand .card-rules{top:100px}
