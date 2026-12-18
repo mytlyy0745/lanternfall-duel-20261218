@@ -76,6 +76,7 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .hero-hud.player .hero-identity{top:9px;left:116px;width:104px;white-space:normal}
 .hero-hud.player .hero-identity b{display:block;font-size:13px;line-height:1.4}
 .hero-hud.player .hero-vitals{left:63px;top:88px}
+.difficulty-tag{display:block;margin-top:3px;color:var(--difficulty-color);font-style:normal;font-size:10px;letter-spacing:1px;white-space:nowrap;text-shadow:0 0 8px color-mix(in srgb,var(--difficulty-color),transparent 55%)}.difficulty-tag span{display:block;margin-left:13px;font-size:8px;letter-spacing:.7px;opacity:.86}
 .hero-target{filter:drop-shadow(0 0 8px #ed8e55)}
 .hero-target .portrait{filter:drop-shadow(0 0 5px #ff956c) drop-shadow(0 0 10px #ff5b47aa)}
 .intent-banner{position:absolute;left:350px;right:269px;top:16px;min-height:53px;padding:8px 13px;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#612824ed,#3d2127ed);border:1px solid #d4854a;border-radius:9px;box-shadow:0 0 24px #f0782921,inset 0 0 12px #ff9e3d0d}

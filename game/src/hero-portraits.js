@@ -1,15 +1,16 @@
 // Original hero miniatures, drawn for the table's two engraved portrait frames.
 // Paint and clip IDs belong to one hero, so both inline SVGs can share the DOM.
-export function heroPortrait(side){
+export function heroPortrait(side,difficulty='normal'){
  const keeper=side==='ai',id=keeper?'hero-ashen':'hero-moonward';
+ const trim=keeper?({easy:'#76d8b5',normal:'#f0d38c',hard:'#b99cff'}[difficulty]||'#f0d38c'):null;
  const paint=name=>`url(#${id}-${name})`;
  return `<svg class="hero-portrait-art" viewBox="0 0 144 164" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
  <defs>
-  <linearGradient id="${id}-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${keeper?'#fff0bb':'#effff8'}"/><stop offset=".25" stop-color="${keeper?'#b38141':'#70a6b3'}"/><stop offset=".5" stop-color="${keeper?'#f0d38c':'#d7f3e7'}"/><stop offset=".75" stop-color="${keeper?'#74502d':'#416579'}"/><stop offset="1" stop-color="${keeper?'#d8aa61':'#a4cfcf'}"/></linearGradient>
+  <linearGradient id="${id}-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${keeper?'#fff0bb':'#effff8'}"/><stop offset=".25" stop-color="${keeper?trim:'#70a6b3'}"/><stop offset=".5" stop-color="${keeper?trim:'#d7f3e7'}"/><stop offset=".75" stop-color="${keeper?'#74502d':'#416579'}"/><stop offset="1" stop-color="${keeper?trim:'#a4cfcf'}"/></linearGradient>
   <linearGradient id="${id}-sky" x2=".3" y2="1"><stop stop-color="${keeper?'#342333':'#1e244b'}"/><stop offset="1" stop-color="${keeper?'#8e4934':'#397b85'}"/></linearGradient>
   <linearGradient id="${id}-cloth" x2="1" y2=".6"><stop stop-color="${keeper?'#82706b':'#819fc3'}"/><stop offset=".35" stop-color="${keeper?'#443c49':'#344b7f'}"/><stop offset="1" stop-color="${keeper?'#171e2b':'#182b4b'}"/></linearGradient>
   <linearGradient id="${id}-skin" x2="1" y2=".4"><stop stop-color="${keeper?'#b9afa0':'#ffe2be'}"/><stop offset=".6" stop-color="${keeper?'#847f80':'#dca799'}"/><stop offset="1" stop-color="${keeper?'#e6c999':'#946978'}"/></linearGradient>
-  <radialGradient id="${id}-glow"><stop stop-color="${keeper?'#ffd47f':'#caf7ec'}" stop-opacity=".8"/><stop offset="1" stop-color="${keeper?'#ffa344':'#a4ebee'}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${id}-glow"><stop stop-color="${keeper?trim:'#caf7ec'}" stop-opacity=".8"/><stop offset="1" stop-color="${keeper?trim:'#a4ebee'}" stop-opacity="0"/></radialGradient>
   <clipPath id="${id}-window"><path d="M72 20C56 32 26 31 26 55v75q46 25 92 0V55C118 31 88 32 72 20Z"/></clipPath>
  </defs>
  <path d="M72 5C58 21 16 20 16 54v82q56 33 112 0V54C128 20 86 21 72 5Z" fill="#101e29" stroke="#080f18" stroke-width="5"/>
