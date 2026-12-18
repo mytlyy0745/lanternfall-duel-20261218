@@ -676,3 +676,24 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .shot .player-hand{top:545px}
 .chronicle.expanded .log-entry:nth-child(n+6){display:block}
 .shot .shot-resonance{display:none}
+
+/* Round 67 — cover shot: one clear Meteor Lantern story. */
+.shot .board-row{z-index:14}
+.shot .resonance-line,.shot .chronicle,.shot .turn-control{z-index:14}
+.shot .opponent-board .board-card:nth-child(1){transform:translate(-16px,-9px) rotate(-6deg) scale(1.08);z-index:3}
+.shot .opponent-board .board-card:nth-child(2){transform:translateY(7px) rotate(4deg) scale(.94);z-index:2}
+.shot .opponent-board .board-card:nth-child(3){transform:translate(15px,-2px) rotate(3deg) scale(1.02);z-index:1}
+.shot .player-board .board-card:nth-child(1){transform:translate(-13px,6px) rotate(-5deg) scale(.94);z-index:1}
+.shot .player-board .board-card:nth-child(2){transform:translateY(-8px) rotate(3deg) scale(1.08);z-index:3}
+.shot .player-board .board-card:nth-child(3){transform:translate(14px,3px) rotate(5deg) scale(.96);z-index:2}
+.shot .opponent-board .board-card:first-child .card{outline:3px solid #ffd08a;outline-offset:5px;filter:brightness(1.22) saturate(1.3) drop-shadow(0 0 14px #ff8558);box-shadow:0 0 28px #ff744f99,0 0 8px #ffe0a8}
+.shot .hand-card.is-selected{transform:translate(510px,-195px) rotate(-2deg) scale(1.12);z-index:22;filter:drop-shadow(0 12px 14px #000d) drop-shadow(0 0 14px #ffd269aa)}
+.shot .hand-card.is-selected .card{border-color:#ffe09b;box-shadow:0 0 0 2px #f2c565,0 0 28px #f4b950aa,0 9px 18px #000c}
+.shot .targeting-arc{z-index:16}
+.shot .aim-line{stroke:#f2ca65;stroke-width:4;stroke-dasharray:11 10;stroke-linecap:round;filter:drop-shadow(0 2px 3px #0a1716)}
+.shot .target-reticle{transform-origin:460px 240px}
+.shot .shot-damage{top:132px;left:478px;font-size:46px;transform:rotate(-5deg);z-index:23;filter:drop-shadow(0 0 10px #ff6a42)}
+.shot .resonance-line{box-shadow:0 0 0 2px #f2c96c33,0 0 22px #eabf5755,inset 0 0 0 2px #f7d88c35}
+.shot .resonance-line:after{content:'✦';position:absolute;left:50%;top:-18px;transform:translateX(-50%);color:#ffe49a;font-size:14px;text-shadow:0 0 12px #ffd35f}
+.shot .resonance-medallion .suit-slot.lit{border-color:color-mix(in srgb,var(--suit),#f7d78a 35%);background:linear-gradient(145deg,#214b3e,#12332e);box-shadow:0 0 12px color-mix(in srgb,var(--suit),transparent 28%),inset 0 0 10px #ffe49a25}
+.shot .resonance-medallion .suit-slot.preview{border-color:#ffe29a;background:#644725cc;box-shadow:0 0 18px #ffbf4d,inset 0 0 12px #ffe8a055}
