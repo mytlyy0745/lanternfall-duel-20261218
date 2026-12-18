@@ -753,3 +753,12 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .defeat .result-screen h1{z-index:4}
 @keyframes ash-cinder{0%,100%{opacity:.3;transform:translateY(0) scale(.7)}35%{opacity:1}100%{transform:translateY(-27px) translateX(7px) scale(.2);opacity:0}}
 @keyframes smoke-waver{0%,100%{transform:translate(0,0) scale(.8);opacity:.3}50%{transform:translate(13px,-12px) scale(1.2);opacity:.65}}
+
+/* Duel actions use short transform and opacity beats so the board stays responsive. */
+.card-play-arc{position:absolute;z-index:32;width:78px;height:106px;border:2px solid #f3d184;border-radius:8px;background:linear-gradient(145deg,#21483d,#121f2d 58%,#6d452c);box-shadow:0 0 18px #f3c76699,inset 0 0 0 3px #fff2b322;animation:card-play-arc .39s cubic-bezier(.18,.72,.24,1) forwards;pointer-events:none}
+.card-play-arc:after{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:#ffe6a2;font:28px Georgia;text-shadow:0 0 12px #ffcf64}
+@keyframes card-play-arc{0%{opacity:.9;translate:0 0;transform:scale(.88) rotate(-8deg)}55%{opacity:1;translate:var(--dx) var(--dy);transform:translateY(-38px) scale(1.08) rotate(5deg)}82%{opacity:1;translate:var(--dx) var(--dy);transform:scale(.94) rotate(-2deg)}100%{opacity:0;translate:var(--dx) var(--dy);transform:scale(.72) rotate(0)}}
+@keyframes lunge{0%,100%{translate:0 0}17%{translate:0 7px}48%{translate:0 var(--lunge,-45px)}62%,78%{translate:0 -32px}90%{translate:0 3px}}
+@keyframes recoil{0%,100%{translate:0 0}24%{translate:-10px 0}42%,62%{translate:-7px 0}78%{translate:5px 0}}
+@keyframes screen-shake{0%,100%{translate:0 0}25%{translate:var(--shake,-4px) 0}50%{translate:calc(var(--shake) * -1) 0}75%{translate:calc(var(--shake) * .5) 0}}
+@keyframes resonance-target{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.82;transform:scale(1.045)}55%{opacity:1;transform:scale(1.015)}}
