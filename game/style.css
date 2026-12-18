@@ -436,6 +436,16 @@ to{opacity:1}
 .shot #app{pointer-events:none}
 .mulligan-card.new-card{animation:deal .32s ease-out both;animation-delay:calc(var(--order)*.07s)}
 
+/* Third revision: give each battlefield row, resonance, and hand its own clear band. */
+.opponent-board{top:190px}
+.player-board{top:390px}
+.resonance-line{top:330px}
+.unit .card{--h:126px}
+.player-hand{top:526px}
+.hand-label{top:506px}
+.hand .card{--h:174px}
+.turn-control{top:526px}
+
 .board-card[data-side="ai"].lunge{--lunge:45px}
 .targetable .art-window:after{content:'';position:absolute;inset:1px;border:2px solid #ffb18b;pointer-events:none;animation:target-breathe 1s ease-in-out infinite alternate}
 @keyframes target-breathe{from{opacity:.3}
