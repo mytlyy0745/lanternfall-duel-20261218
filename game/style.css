@@ -526,3 +526,19 @@ to{opacity:.9}
 .intent-banner.intent-lethal{background:linear-gradient(110deg,#8d2027f5,#4b1828f5);border-color:#ff6664;box-shadow:0 0 28px #ff3d4b75,inset 0 0 15px #ff77772c;animation:lethal-pulse 1.15s ease-in-out infinite alternate}
 .intent-lethal .intent-icon{color:#fff0b0;text-shadow:0 0 18px #ff253f}
 @keyframes lethal-pulse{to{box-shadow:0 0 36px #ff3d4bba,inset 0 0 20px #ff777755}}
+
+/* Typography pass: establish a readable hierarchy across every scene. */
+:root{--ui-label:13px;--ui-small:13px}
+body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
+.eyebrow,.hero-identity small,.intent-banner small,.open-hand-label,.unit-state,.round-label,.resonance-heading,.suit-slot>span,.chronicle>.eyebrow,.deck-counter,.hand-label,.table-footer>span,.title-eyebrow,.title-links>span,.title-footer,.difficulty b,.difficulty span,.suit-legend span,.replace-label,.mulligan-count,.mulligan-guidance span,.result-screen>.eyebrow,.result-stats span,.result-detail,.keyboard-guide{font-size:13px;letter-spacing:1.4px}
+.hero-identity b{font-size:16px;letter-spacing:.5px}
+.hero-vitals strong{font-size:42px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.hero-shield strong{font-size:31px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.energy-readout>span{font-size:13px}.energy-readout strong{font-size:36px;font-variant-numeric:tabular-nums}
+.resonance-heading b,.suit-slot strong{font-size:13px}
+.deck-counter b,.round-label b{font-variant-numeric:tabular-nums}
+.hand .card-rules strong,.card-rules strong{font-size:13px;letter-spacing:.7px}
+.selection-prompt>span,.tutorial>b,.tutorial .text-button,.small-button,.rules-panel .keyboard-guide{font-size:13px}
+.result-stats b{font-size:42px;font-variant-numeric:tabular-nums}
+.result-subtitle{font-size:20px}
+.text-button,#mute{font-size:13px}
