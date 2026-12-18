@@ -873,3 +873,18 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .defeat .festival-town,.defeat .sky-lanterns,.defeat .festival-river{filter:saturate(.22) brightness(.7)}
 .defeat .water{filter:saturate(.4)}
 @media(prefers-reduced-motion:reduce){.sky-lantern-drift{animation:none}}
+
+/* Round 86 — bring each original suit painting forward in the smaller frames. */
+.card .art-window{left:2px;right:2px;overflow:hidden;background-color:#122b35;box-shadow:inset 0 0 14px #06121bcc,0 0 0 1px #fff3}
+.card .illustration{width:100%;height:100%;transform:scale(1.12);filter:saturate(1.18) contrast(1.06)}
+.card .art-window:before{z-index:2;box-shadow:inset 0 0 14px #07131c99,inset 0 2px #fff7,inset 0 -8px 12px #07131c55;pointer-events:none}
+.card .art-window:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 55% 48%,transparent 18%,#07151b36 100%),linear-gradient(155deg,#fff3 0 1%,transparent 18% 72%,#020d1c55);mix-blend-mode:screen}
+.card[style*='--suit:#e'] .art-window{box-shadow:inset 0 0 19px #ff773b66,0 0 0 1px #ffd08a77}
+.card[style*='--suit:#3'] .art-window{box-shadow:inset 0 0 19px #35d7d066,0 0 0 1px #a8fff477}
+.card[style*='--suit:#6'] .art-window{box-shadow:inset 0 0 19px #91cf7866,0 0 0 1px #d4f19b77}
+.card[style*='--suit:#9'] .art-window{box-shadow:inset 0 0 19px #a88cff77,0 0 0 1px #e0ceff88}
+.hand .art-window{top:24px;height:55px}
+.hand .card-rules{top:79px}
+.unit .art-window{top:20px;height:70px}
+.unit .card-rules{top:91px}
+.mini .art-window{top:18px;height:52px}
