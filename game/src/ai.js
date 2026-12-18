@@ -1,7 +1,9 @@
 // ai.js — Game module.
 import {playCard,attack,legalAttackTargets,targetNeed,other,randomStep} from './state.js';
 import {has} from './cards.js';
+export {opponentIntent} from './ai-intent.js';
 
+// Action generation for the Keeper.
 export function enumerateActions(s,side=s.active){
  if(s.phase!=='duel')return[];
  const p=s.players[side],enemy=other(side),out=[];
@@ -27,6 +29,7 @@ function threatValue(c){return c.atk*1.5+Math.min(c.health,8)*.7+c.cost*.35+(has
 function resonanceValue(suit){return suit==='Ember'?2.4:suit==='Tide'?1.3:suit==='Thorn'?2.1:1.8;}
 function actionCard(s,side,a){return a.type==='play'?s.players[side].hand.find(c=>c.uid===a.uid):s.players[side].board.find(c=>c.uid===a.uid);}
 
+// Board evaluation and tactical scoring.
 export function evaluatePosition(s,side){
  if(s.winner)return s.winner===side?100000:s.winner==='draw'?0:-100000;
  const p=s.players[side],e=s.players[other(side)],pressure=Math.min(2.1,1.3+s.round*.04);
@@ -120,6 +123,7 @@ function lethalActions(s,side){
   .sort((a,b)=>lethalActionPriority(s,side,b)-lethalActionPriority(s,side,a));
 }
 
+// Bounded lethal search.
 export function findLethalLine(s,side,depth=3){
  if(s.phase!=='duel'||s.winner)return null;
  let budget=420;
@@ -139,6 +143,7 @@ export function findLethalLine(s,side,depth=3){
  return search(s,depth);
 }
 
+// Difficulty aware action selection.
 export function chooseAction(s,side=s.active){
  if(s.difficulty!=='easy'){
   const lethal=findLethalLine(s,side,s.difficulty==='hard'?4:3);
@@ -162,7 +167,3 @@ export function chooseAction(s,side=s.active){
  return ranked[0].score>-.5?ranked[0].a:(ranked.find(entry=>entry.a.type==='attack')?.a??null);
 }
 
-export function opponentIntent(s){
- const p=s.players.ai,budget=Math.min(8,s.round+3),cards=p.hand.filter(c=>c.cost<=budget),attacks=p.board.reduce((n,c)=>n+c.atk,0),guard=s.players.player.board.filter(c=>has(c,'Guard')).reduce((n,c)=>n+c.health,0),incoming=Math.max(0,attacks-guard),lethal=incoming>=s.players.player.hp+s.players.player.shield,plays=cards.slice().sort((a,b)=>b.cost-a.cost).slice(0,2).map(c=>c.name);
- return {plays:plays.length?plays.join(' + '):'No affordable play',attacks,incoming,lethal};
-}
