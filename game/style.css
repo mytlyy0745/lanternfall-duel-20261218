@@ -316,11 +316,16 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .shot #mute{opacity:0;pointer-events:none}
 #effects{position:absolute;inset:0;z-index:20;pointer-events:none}
 .floater{position:absolute;font-size:35px;font-weight:900;color:#fff3d9;text-shadow:2px 2px #a5392c,-1px -1px #a5392c;animation:float-damage .7s ease-out forwards}
+.floater{filter:drop-shadow(0 0 5px #ffb347);}
+.impact-flash{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#fff8c7 0 12%,#ffb34d99 35%,transparent 72%);transform:translate(-50%,-50%);animation:impact-flash .26s ease-out forwards}
+.attack-trail{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff3b0;box-shadow:0 0 12px 5px #ff9d4d,0 0 28px 10px #f05a3c;animation:attack-trail .42s cubic-bezier(.2,.8,.3,1) forwards}
+.screen-shake{animation:screen-shake .26s ease-out}
 .ring-burst{position:absolute;width:100px;height:100px;border:3px solid #e7ba6e;border-radius:50%;animation:ring .5s ease-out forwards;transform:translate(-50%,-50%)}
 .fx-banner{position:absolute;top:320px;left:290px;width:700px;text-align:center;background:linear-gradient(90deg,transparent,#162d33ef 15%,#162d33ef 85%,transparent);padding:17px;color:#f5d18a;font:30px Georgia;letter-spacing:5px;animation:turn-banner .8s both}
 .fx-particle{position:absolute;width:5px;height:5px;background:var(--particle);border-radius:50%;animation:burst-particle .6s ease-out forwards}
 .impact{animation:impact .36s!important}
 .lunge{animation:lunge .48s!important}
+.recoil{animation:recoil .34s!important}
 .illegal-shake{animation:shake .32s!important}
 .card-tooltip{position:absolute;z-index:24;pointer-events:none;width:240px;padding:14px;background:#10232bf5;border:1px solid #bb9a5c;border-radius:9px;color:#d4d9c9;font-size:13px;line-height:1.45;box-shadow:0 6px 22px #0009}
 .card-tooltip>b{display:block;font:18px Georgia;color:#f2d39a;margin-bottom:6px}
@@ -374,6 +379,10 @@ to{opacity:0;scale:1.8}
 @keyframes burst-particle{from{opacity:1;transform:translate(0,0)}
 to{opacity:0;transform:translate(var(--dx),var(--dy))}
 }
+@keyframes attack-trail{from{opacity:0;transform:translate(0,0) scale(.5)}45%{opacity:1}to{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.1)}}
+@keyframes impact-flash{from{opacity:1;scale:.35}to{opacity:0;scale:1.8}}
+@keyframes recoil{0%,100%{translate:0}35%{translate:var(--recoil,-10px) 0;filter:brightness(1.7)}65%{translate:8px 0}}
+@keyframes screen-shake{0%,100%{translate:0}25%{translate:var(--shake,-4px) 0}50%{translate:calc(var(--shake) * -1) 0}75%{translate:calc(var(--shake) * .5) 0}}
 @keyframes victory-word{from{opacity:0;transform:scale(1.25)}
 to{opacity:1;transform:scale(1)}
 }
