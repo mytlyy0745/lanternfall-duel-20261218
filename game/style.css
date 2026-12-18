@@ -919,3 +919,12 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .title .suit-legend{top:486px;z-index:9}
 .title .suit-legend span{background:#081b27e8;border-color:#d7ad6366;box-shadow:0 3px 10px #0008}
 .gallery-panel{position:absolute;inset:35px 55px;z-index:30;padding:20px;background:#10252aee;border:2px solid #c59e4e;overflow:auto}.gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gallery-grid article{color:#eee;padding:8px;background:#183238}.gallery-grid .card{transform:scale(.65);transform-origin:top center;margin-bottom:-70px}
+
+/* Round 96 — keep result copy clear of the focal lanterns and add a festival sky. */
+.result-screen>.eyebrow{position:absolute;top:24px;left:0;right:0;margin:0;z-index:6;text-shadow:0 2px 7px #020811}
+.result-screen h1{top:292px;z-index:6}
+.victory .result-screen:before,.victory .result-screen:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+.victory .result-screen:before{background:radial-gradient(ellipse at 13% 74%,#f4c76555 0 1.2%,transparent 2.4%),radial-gradient(ellipse at 25% 63%,#f4c76544 0 1%,transparent 2%),radial-gradient(ellipse at 38% 78%,#f4c76555 0 1.1%,transparent 2.3%),radial-gradient(ellipse at 62% 72%,#f4c76544 0 1%,transparent 2%),radial-gradient(ellipse at 76% 60%,#f4c76555 0 1.2%,transparent 2.4%),radial-gradient(ellipse at 89% 76%,#f4c76544 0 1%,transparent 2%);opacity:.8;animation:sky-rise 7s ease-in-out infinite}
+.victory .result-screen:after{background:linear-gradient(180deg,transparent 67%,#eab95b18 74%,transparent 82%);mix-blend-mode:screen}
+@keyframes sky-rise{0%,100%{transform:translateY(24px);opacity:.35}50%{transform:translateY(-34px);opacity:.9}}
+
