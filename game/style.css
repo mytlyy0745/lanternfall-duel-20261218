@@ -932,7 +932,14 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 /* Round 97 — clear the selected spell name and keep cover callouts legible. */
 .shot .hand-card.is-selected .cost-gem{left:-17px;top:-9px}
 .shot .hand-card.is-selected .card-name{left:22px;right:4px;padding-left:2px;padding-right:1px;font-size:10.6px;letter-spacing:-.7px}
-.shot .targeting-arc .aim-line{d:path('M1084 397 C950 320 760 300 620 360')}
 .shot .round-label{display:none}
 .shot .resonance-line:before{top:auto;bottom:-17px}
 .shot .shot-damage{top:108px;left:462px;z-index:24}
+
+/* Round 98 — aim from Meteor art to Wave Knight; keep cover labels clear.
+   Shot coordinates live in shotAim's SVG, without a competing CSS path. */
+.shot .targeting-arc .aim-line{stroke-width:3;stroke-dasharray:7 8;filter:none}
+.shot .target-reticle{transform-origin:465px 235px}
+.shot .resonance-line:before{top:-16px;bottom:auto;z-index:2;padding:2px 6px;border-radius:3px;background:#102720;white-space:nowrap;text-shadow:0 1px 2px #000}
+.shot .resonance-line:after{content:none}
+.shot .hand-card.is-selected .card-name{left:14px;right:24px;padding-left:2px;padding-right:2px;font-size:10px;letter-spacing:-.55px}
