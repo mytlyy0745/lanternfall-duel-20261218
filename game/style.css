@@ -838,6 +838,17 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .table-footer{left:32px;bottom:18px;gap:12px}
 .table-footer .text-button{font-size:13px;line-height:18px;padding:7px 10px}
 .table-footer>span{display:none}
+/* Round 127: richer felt and a readable suit resonance medallion. */
+.table-felt{background:radial-gradient(ellipse at 50% 47%,#b5bf7110 0,transparent 48%,#020e18aa 100%),radial-gradient(ellipse 240px 190px at 0 17%,#d8943a30,transparent 80%),radial-gradient(ellipse 240px 210px at 100% 57%,#e3a54828,transparent 80%),radial-gradient(ellipse at 50% 43%,#245b49 0,#194638 38%,#102f29 72%,#06171d 100%)}
+.table-felt:after{pointer-events:none;opacity:.19}
+.resonance-line,.shot .resonance-line{width:382px;height:56px;top:316px;border-radius:30px}
+.resonance-medallion{padding-bottom:6px}
+.resonance-medallion .suit-slots{gap:8px}
+.resonance-medallion .suit-slot{flex-basis:76px;min-height:36px;gap:6px}
+.resonance-medallion .suit-slot>b{width:25px;height:25px;font-size:23px}
+.resonance-medallion .pip-row{gap:4px}
+.resonance-medallion .pip-row .pip{width:7px;height:7px}
+.resonance-medallion .center-lantern{top:-17px;width:24px;height:36px;filter:drop-shadow(0 0 6px #ffe09acc) drop-shadow(0 0 16px #efaa4566)}
 .player-hand,.shot .player-hand{left:280px;top:502px;width:720px;gap:8px;transform:none}
 .hand-card{flex:0 1 106px;min-width:0}
 .player-hand .hand-card .card{margin-left:0;width:100%}
