@@ -197,7 +197,11 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .selection-prompt>span{font-size:12px;color:#aebfb4}
 .small-button{font-size:11px;padding:8px 12px;letter-spacing:.7px}
 .cancel-button{padding:3px 5px;color:#c1bda9;font-size:14px}
-.targeting-arc{position:absolute;inset:0;width:1280px;height:720px;z-index:14;pointer-events:none;filter:drop-shadow(0 0 5px #e9b55180)}
+.shot-dim{position:absolute;inset:0;background:#02081255;z-index:13;pointer-events:none}
+.targeting-arc{position:absolute;inset:0;width:1280px;height:720px;z-index:15;pointer-events:none;filter:drop-shadow(0 0 7px #ffd45c)}
+.aim-line{fill:none;stroke:#ffd45c;stroke-width:6;stroke-dasharray:14 10;stroke-linecap:round}
+.target-reticle{fill:none;stroke:#ff5148;stroke-width:4;filter:drop-shadow(0 0 7px #ff3e35);animation:reticle-pulse .7s ease-in-out infinite alternate;transform-origin:443px 260px}
+@keyframes reticle-pulse{from{opacity:.62;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
 .shot-damage{position:absolute;top:210px;left:443px;color:#fff0d4;font-size:42px;font-weight:900;text-shadow:3px 3px #ae392c,-2px -2px #ae392c,0 0 14px #f25c3d;z-index:16;transform:rotate(-7deg)}
 .shot-resonance{position:absolute;left:318px;top:526px;color:#ffda89;font-size:12px;letter-spacing:1.3px;z-index:12;text-shadow:0 2px 4px #000}
 .shot .selection-prompt{display:none}
