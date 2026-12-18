@@ -792,3 +792,17 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .shot .targeting-arc .target-reticle{stroke:#ff6a58;stroke-width:3;filter:none}
 .shot .target-reticle circle:first-child{stroke-dasharray:none}
 .shot .target-reticle path{display:block;stroke-linecap:square;stroke-linejoin:miter}
+
+/* Round 120: title showcase and difficulty clarity. */
+.title .title-fan{top:283px;height:206px;gap:42px;left:140px;right:140px}
+.title .showcase{--w:164px;--h:194px}
+.title .showcase .card-name{left:7px;right:7px;top:7px;height:25px;padding:0;text-align:center;font-size:15px;line-height:23px;letter-spacing:-.4px}
+.title .showcase .art-window{top:35px;height:83px}
+.title .showcase .card-rules{top:121px;left:5px;right:5px}
+.title .showcase .card-rules strong{font-size:14px;line-height:19px;white-space:nowrap;text-align:center}
+.title .showcase .cost-gem{width:32px;height:34px;left:-15px;top:-17px;font-size:25px;line-height:30px}
+.title .showcase .stat-badge{width:38px;height:32px;font-size:26px;line-height:28px}
+.title .difficulty.chosen{border:2px solid #ffe6a0;background:linear-gradient(145deg,#88662e,#49391f);box-shadow:0 0 0 2px #ffd77966,0 0 22px #efba4944}
+.title .difficulty.chosen b{color:#fff3c8}
+.title .difficulty.chosen b:before{content:'✓ ';font-weight:900}
+.title .difficulty.chosen span{color:#fff0c9}
