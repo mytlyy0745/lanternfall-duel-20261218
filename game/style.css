@@ -548,3 +548,25 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .card-back{display:block;width:100%;height:100%;line-height:0}.card-back svg{width:100%;height:100%;display:block}.deck-pile{overflow:visible;background:#202544;box-shadow:2px 2px 0 #0b1525,4px 4px 0 #c08f4b55}.deck-pile .card-back{width:28px;height:34px}.deck-pile .card-back svg{filter:drop-shadow(0 0 3px #f2c76566)}
 .card-back{display:block;width:100%;height:100%;line-height:0}.card-back svg{width:100%;height:100%;display:block}.deck-pile{overflow:visible;background:#202544;box-shadow:2px 2px 0 #0b1525,4px 4px 0 #c08f4b55}.deck-pile .card-back{width:28px;height:34px}.deck-pile .card-back svg{filter:drop-shadow(0 0 3px #f2c76566)}
 .session-tally{position:absolute;top:585px;left:350px;right:350px;display:flex;justify-content:center;gap:22px;color:#d9c58b;font-size:12px;letter-spacing:1.5px}.session-tally span{color:#9eaa9f}.session-tally b{font-weight:700}
+
+/* Cover readability pass: preserve the 1280px composition while strengthening the
+   handful of signals that survive the 768px thumbnail scale. */
+.hero-life,.hero-shield{height:54px;border-width:3px}
+.hero-life{min-width:104px}
+.hero-shield{min-width:76px;height:48px}
+.hero-vitals{gap:7px}
+.hero-vitals strong{font-size:40px}
+.hero-shield strong{font-size:30px}
+.hero-vitals svg{width:27px;height:28px}
+.hero-shield svg{width:22px;height:26px}
+.board-card .card{filter:drop-shadow(0 5px 5px #000b)}
+.board-card.ready .card,.board-card.chosen .card{outline:3px solid #f0ce78;outline-offset:3px}
+.hand-card.is-selected,.hand-card:hover,.hand-card:focus-visible{transform:translateY(-48px) rotate(0deg) scale(1.22);filter:drop-shadow(0 12px 12px #000c) brightness(1.08)}
+.targeting-arc{filter:drop-shadow(0 0 10px #ffd45c) drop-shadow(0 0 3px #fff1a0)}
+.aim-line{stroke-width:9;stroke-dasharray:18 11}
+.shot .target-reticle{stroke-width:5}
+.shot .open-hand-label,.shot .hand-label,.shot .unit-state,.shot .suit-slot>span,.shot .suit-slot i,.shot .deck-counter>span,.shot .deck-mini,.shot .table-footer>span{display:none}
+.shot .hero-identity small{font-size:12px}
+.shot .hero-identity b{font-size:16px}
+.shot .intent-banner b{font-size:17px}
+.shot .chronicle{opacity:.82}
