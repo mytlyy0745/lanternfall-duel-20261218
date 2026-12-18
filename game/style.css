@@ -245,11 +245,12 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .rules-panel .keyboard-guide{font-size:12px;color:#a8baa9}
 .rules-panel .gold-button{font-size:13px;padding:12px 20px}
 .title .table-rim,.victory .table-rim,.defeat .table-rim{opacity:0}
-.title .moon{left:922px;top:136px;width:135px;height:135px}
-.title .edge-lantern,.victory .edge-lantern,.defeat .edge-lantern{width:180px;height:300px;top:160px}
-.title .edge-lantern.left,.victory .edge-lantern.left,.defeat .edge-lantern.left{left:27px}
-.title .edge-lantern.right,.victory .edge-lantern.right,.defeat .edge-lantern.right{right:27px}
-.title .water,.victory .water,.defeat .water{height:100px}
+.title .moon{left:960px;top:112px;width:132px;height:132px}
+.title .edge-lantern,.victory .edge-lantern,.defeat .edge-lantern{width:168px;height:280px;top:178px}
+.title .edge-lantern.left,.victory .edge-lantern.left,.defeat .edge-lantern.left{left:-18px}
+.title .edge-lantern.right,.victory .edge-lantern.right,.defeat .edge-lantern.right{right:-18px}
+.title .water,.victory .water,.defeat .water{height:108px}
+.title .water:after{content:'';position:absolute;left:34%;right:34%;top:3px;height:70px;background:linear-gradient(180deg,#f6c86555,#d7a94a18 35%,transparent);transform:perspective(90px) rotateX(58deg);filter:blur(3px);opacity:.8}
 .title .lantern-strings{top:-74px;opacity:.42}
 .title .hanging-lantern{top:-46px!important;opacity:.78}
 .title-eyebrow{position:absolute;top:51px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:4px}
@@ -257,11 +258,13 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .title-name{position:absolute;left:0;right:0;top:68px;text-align:center;font:84px/.93 Georgia,'Times New Roman',serif;letter-spacing:6px;margin:0;color:#f2d398;text-shadow:0 0 18px #edbd6755,0 0 46px #e4a94045,0 3px 0 #6c4f2d,0 8px 35px #0008;z-index:2}
 .title-name span{display:block;font-size:59px;letter-spacing:25px;margin:12px 0 0 25px;color:#d7ac61}
 .title-tagline{position:absolute;top:248px;left:0;right:0;text-align:center;font:italic 18px Georgia;letter-spacing:2px;color:#c5d1c6;margin:0}
-.title-fan{position:absolute;left:250px;right:250px;top:293px;height:205px;display:flex;justify-content:center;align-items:center;gap:20px}
+.title-fan{position:absolute;left:220px;right:220px;top:286px;height:215px;display:flex;justify-content:center;align-items:center;gap:10px}
 .showcase-card{position:relative;transform:rotate(-13deg) translateY(12px);filter:drop-shadow(0 10px 20px #0008)}
 .showcase-card.showcase-1{transform:rotate(-5deg) translateY(-2px);z-index:2}
 .showcase-card.showcase-2{transform:rotate(5deg) translateY(-8px);z-index:3}
-.showcase-card.showcase-3{transform:rotate(13deg) translateY(12px)}
+.showcase-card.showcase-3{transform:rotate(13deg) translateY(12px);z-index:2}
+.title-fan .showcase-card.showcase-2{transform:rotate(2deg) translateY(-18px) scale(1.08);z-index:8;filter:drop-shadow(0 14px 26px #000b)}
+.title-fan .showcase-card.showcase-3{transform:rotate(9deg) translateY(2px) scale(1.02);z-index:4}
 .showcase .card-name{font-size:13px}
 .title-controls{position:absolute;top:523px;left:0;right:0;text-align:center}
 .difficulty-picker{display:flex;gap:8px;justify-content:center;margin-bottom:15px}
