@@ -1,9 +1,9 @@
 // cards.js — Game module.
 export const SUITS = {
-  Ember: {color:'#e8502f', icon:'▲', effect:'Deal 2 to the enemy hero', pattern:'sparks'},
-  Tide: {color:'#388ddd', icon:'◆', effect:'Gain 1 energy this turn', pattern:'waves'},
-  Thorn: {color:'#51a867', icon:'❧', effect:'Gain 3 shield', pattern:'vines'},
-  Star: {color:'#dfb847', icon:'✦', effect:'Give your weakest ally +1/+1', pattern:'stars'}
+  Ember: {color:'#d83d28', icon:'▲', effect:'Deal 2 to the enemy hero', pattern:'sparks'},
+  Tide: {color:'#2879c7', icon:'◆', effect:'Gain 1 energy this turn', pattern:'waves'},
+  Thorn: {color:'#007c72', icon:'❧', effect:'Gain 3 shield', pattern:'vines'},
+  Star: {color:'#a66a00', icon:'✦', effect:'Give your weakest ally +1/+1', pattern:'stars'}
 };
 const rows = [
  ['Cinder Imp','Ember',1,2,1,'Rush','',2,'imp'],
