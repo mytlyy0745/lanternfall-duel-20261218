@@ -24,7 +24,7 @@ function paint(){ const p=state.players.player; ui.noPlays=state.active!=='playe
  const focused=document.activeElement,focusData=focused?.dataset?.action?{...focused.dataset}:null;
  renderGame(app,state,ui);document.getElementById('mute').textContent=audio.muted?'♫ SOUND OFF':'♫ SOUND ON';document.getElementById('mute').setAttribute('aria-label',audio.muted?'Unmute sound (M)':'Mute sound (M)');
  if(focusData){const node=[...app.querySelectorAll('[data-action]')].find(n=>n.dataset.action===focusData.action&&n.dataset.uid===focusData.uid&&n.dataset.value===focusData.value&&n.dataset.side===focusData.side);node?.focus({preventScroll:true});}
- if(!shot){const events=state.events.splice(0);fx.consume(events);}else state.events=[];
+ if(!shot){const events=state.events.splice(0);for(const e of events){if(e.type==='draw'&&e.side==='player')audio.play('slide');if(e.type==='play'&&state.players[e.side]?.board.some(c=>c.uid===e.uid))audio.play('land');if(e.type==='turn')audio.play('turn');}fx.consume(events);}else state.events=[];
 }
 function wait(ms,signal=aborter.signal){return new Promise(resolve=>{if(signal.aborted){resolve(false);return;}const timer=setTimeout(()=>{signal.removeEventListener('abort',cancel);resolve(true);},ms);function cancel(){clearTimeout(timer);resolve(false);}signal.addEventListener('abort',cancel,{once:true});});}
 function resetGame(toTitle=false){aborter.abort();aborter=new AbortController();generation++;ui.locked=false;ui.selected=null;ui.targets=[];ui.mulligan=[];ui.inspect=null;ui.rules=false;fx.clear();state=createGame(ui.difficulty,shot?9137:(Date.now()>>>0));try{localStorage.setItem('lanternfall-difficulty',ui.difficulty);}catch{}ui.screen=toTitle?'title':'duel';paint();}
