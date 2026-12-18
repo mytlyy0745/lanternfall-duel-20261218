@@ -1,3 +1,4 @@
+// ai.js — Game module.
 import {playCard,attack,legalAttackTargets,targetNeed,other,randomStep} from './state.js';
 import {has} from './cards.js';
 export function enumerateActions(s,side=s.active){

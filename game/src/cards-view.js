@@ -1,3 +1,4 @@
+// cards-view.js — Game module.
 import {SUITS,KEYWORDS} from './cards.js';
 import {cardIllustration} from './art.js';
 export function cardFace(c,{mode='hand',ready=false,selected=false,target=false,dim=false,resonant=false,index=0}={}){

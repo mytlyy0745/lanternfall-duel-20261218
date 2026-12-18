@@ -1,3 +1,4 @@
+// art.js — Game module.
 import {SUITS} from './cards.js';
 const figures={
  imp:'<path d="M55 88l-13-9 9-24-5-20 18 10 17-2 18-13-2 27 17 22-17 10z"/><path d="M59 60l9 4-11 4m29-8-9 4 11 4" fill="none" stroke="#ffdb65" stroke-width="3"/><path d="M98 87q26-13 22-33q24 30-8 44" fill="none" stroke-width="7"/>',

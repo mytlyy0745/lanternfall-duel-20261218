@@ -1,3 +1,4 @@
+// scenery.js — Game module.
 import {lanternSvg} from './art.js';
 export function renderScenery(stage,mode='duel',shot=false){
  const defeat=mode==='defeat';stage.className=mode+(shot?' shot':'');

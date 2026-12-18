@@ -1,3 +1,4 @@
+// fx.js — Game module.
 import {SUITS} from './cards.js';
 export function createEffects(stage,audio,silent=false){const layer=document.getElementById('effects');let timer=null;const remembered=new Map(),scheduled=new Set();function later(fn,ms){const id=setTimeout(()=>{scheduled.delete(id);fn();},ms);scheduled.add(id);return id;}
  function remember(){for(const node of stage.querySelectorAll('[data-uid],.hero-hud')){const target=node.dataset.uid||(node.classList.contains('ai')?'ai':'player');const b=node.getBoundingClientRect(),r=stage.getBoundingClientRect(),scale=r.width/1280;remembered.set(target,{x:(b.left-r.left+b.width/2)/scale,y:(b.top-r.top+b.height/2)/scale});}}

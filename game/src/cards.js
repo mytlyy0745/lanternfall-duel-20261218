@@ -1,3 +1,4 @@
+// cards.js — Game module.
 export const SUITS = {
   Ember: {color:'#e8502f', icon:'▲', effect:'Deal 2 to the enemy hero', pattern:'sparks'},
   Tide: {color:'#388ddd', icon:'◆', effect:'Gain 1 energy this turn', pattern:'waves'},

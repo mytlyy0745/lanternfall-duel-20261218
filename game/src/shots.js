@@ -1,3 +1,4 @@
+// shots.js — Game module.
 import {createGame} from './state.js';
 import {cardByName} from './cards.js';
 function sceneCard(name,side,i){return {...cardByName(name),uid:side+'-scene-'+i};}

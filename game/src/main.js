@@ -1,3 +1,4 @@
+// main.js — Game module.
 import {createGame,mulligan,playCard,attack,endTurn,concede,targetNeed,legalAttackTargets,getEntity} from './state.js';
 import {SUITS} from './cards.js';
 import {chooseAction,performAction} from './ai.js';

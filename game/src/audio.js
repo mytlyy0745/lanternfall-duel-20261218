@@ -1,3 +1,4 @@
+// audio.js — Game module.
 export function createAudio(silent=false){
  let ctx=null,master=null,muted=silent,pad=null,last={},noise=null;
  try{if(!silent)muted=localStorage.getItem('lanternfall-muted')==='true';}catch{}

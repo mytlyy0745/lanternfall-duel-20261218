@@ -1,3 +1,4 @@
+// render.js — Game module.
 import {SUITS,POOL,cardByName} from './cards.js';
 import {cardFace,keywordHelp} from './cards-view.js';
 import {lanternSvg} from './art.js';
