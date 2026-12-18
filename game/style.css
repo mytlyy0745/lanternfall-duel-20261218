@@ -914,6 +914,12 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .title .hanging-lantern:nth-of-type(3),.title .hanging-lantern:nth-of-type(4){top:112px!important}
 .title-name{background:linear-gradient(180deg,#fff0b8,#d6a958);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 3px 0 #5f4428,0 0 22px #f2b94d66,0 8px 35px #000c}
 .title-tagline{top:232px;padding:7px 24px;background:#071b28b8;border-top:1px solid #e4b96855;border-bottom:1px solid #e4b96855}
+.title-name{z-index:3;text-shadow:0 3px 0 #3d3023,0 0 3px #07131bf2,0 0 24px #07131bf2,0 0 48px #07131bcc,0 8px 35px #000e}
+.title-tagline{background:linear-gradient(90deg,transparent,#07131be0 18%,#07131be8 50%,#07131be0 82%,transparent);border-color:#e4b96877;text-shadow:0 1px 3px #000,0 2px 10px #000}
+.chronicle .log-entry{font-size:11px;color:#e1e9df;line-height:1.28}
+.chronicle .log-entry.latest{color:#fff0c4}
+.chronicle.expanded .log-entry{font-size:13px;color:#e1e9df}
+.chronicle.expanded .log-entry.latest{color:#fff0c4}
 .title-fan{top:286px;z-index:4}
 .title-controls{top:520px;z-index:8}
 .title .suit-legend{top:486px;z-index:9}
