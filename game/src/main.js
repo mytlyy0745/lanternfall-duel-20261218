@@ -29,9 +29,9 @@ function paint(){ const p=state.players.player; ui.noPlays=state.active!=='playe
 function wait(ms,signal=aborter.signal){return new Promise(resolve=>{if(signal.aborted){resolve(false);return;}const timer=setTimeout(()=>{signal.removeEventListener('abort',cancel);resolve(true);},ms);function cancel(){clearTimeout(timer);resolve(false);}signal.addEventListener('abort',cancel,{once:true});});}
 function resetGame(toTitle=false){aborter.abort();aborter=new AbortController();generation++;ui.locked=false;ui.selected=null;ui.targets=[];ui.mulligan=[];ui.inspect=null;ui.rules=false;fx.clear();state=createGame(ui.difficulty,shot?9137:(Date.now()>>>0));try{localStorage.setItem('lanternfall-difficulty',ui.difficulty);}catch{}ui.screen=toTitle?'title':'duel';paint();}
 async function runOpponent(){const current=generation;for(let step=0;step<7;step++){if(!await wait(680)||current!==generation||state.winner)return;const a=chooseAction(state,'ai');if(!a)break;fx.remember();performAction(state,'ai',a);paint();if(state.winner){ui.locked=false;paint();return;}}if(current!==generation||state.winner)return;endTurn(state);ui.locked=false;paint();}
-async function resolvePlayer(result){if(!result.ok){fx.notify(result.error,true);return;}ui.selected=null;ui.inspect=null;ui.locked=true;paint();const current=generation;if(await wait(470)&&current===generation){ui.locked=false;paint();}}
-function targetSelection(ref){if(!ui.selected)return;const selected=ui.selected;fx.remember();const result=selected.type==='card'?playCard(state,'player',selected.uid,ref):attack(state,'player',selected.uid,ref);resolvePlayer(result);}
-function playSelected(){if(ui.selected?.type!=='card')return;fx.remember();resolvePlayer(playCard(state,'player',ui.selected.uid));}
+async function resolvePlayer(result,anchor=null){if(!result.ok){fx.notify(result.error,true,anchor);return;}ui.selected=null;ui.inspect=null;ui.locked=true;paint();const current=generation;if(await wait(470)&&current===generation){ui.locked=false;paint();}}
+function targetSelection(ref,anchor=null){if(!ui.selected)return;const selected=ui.selected;fx.remember();const result=selected.type==='card'?playCard(state,'player',selected.uid,ref):attack(state,'player',selected.uid,ref);resolvePlayer(result,anchor);}
+function playSelected(anchor=null){if(ui.selected?.type!=='card')return;fx.remember();resolvePlayer(playCard(state,'player',ui.selected.uid),anchor);}
 async function dispatch(action,data={},element=null){
  if(shot)return;
  if(action==='mute'){audio.toggle();paint();return;}audio.unlock();
@@ -51,10 +51,10 @@ async function dispatch(action,data={},element=null){
  fx.remember();
  if(action==='end-turn'){ui.selected=null;ui.inspect=null;endTurn(state);ui.locked=true;paint();runOpponent();return;}
  if(action==='concede'){concede(state);ui.selected=null;paint();return;}
- if(action==='card'){const c=state.players.player.hand.find(c=>c.uid===data.uid);if(!c)return;if(ui.selected?.uid===data.uid&&!targetNeed(c)){playSelected();return;}ui.inspect=null;ui.selected={type:'card',uid:data.uid};audio.play('button');paint();if(c.cost>state.players.player.energy)fx.notify('Not enough energy. You need '+c.cost+' energy.',true);return;}
- if(action==='play-selected'){playSelected();return;}
- if(action==='creature'){if(ui.selected?.type==='card'||(ui.selected?.type==='attacker'&&data.side==='ai')){targetSelection({side:data.side,uid:data.uid});return;}if(data.side==='player'){const c=state.players.player.board.find(c=>c.uid===data.uid);if(!c?.ready||c.attacked){fx.notify(c?.attacked?'This creature already attacked.':'Summoning: this creature can attack next turn.',true);return;}ui.selected={type:'attacker',uid:data.uid};paint();}else{ui.inspect=data.uid;paint();}return;}
- if(action==='hero'){if(ui.selected)targetSelection({side:data.side,hero:true});return;}
+ if(action==='card'){const c=state.players.player.hand.find(c=>c.uid===data.uid);if(!c)return;if(ui.selected?.uid===data.uid&&!targetNeed(c)){playSelected(element);return;}ui.inspect=null;ui.selected={type:'card',uid:data.uid};audio.play('button');paint();if(c.cost>state.players.player.energy)fx.notify('Not enough energy. You need '+c.cost+' energy.',true,element);return;}
+ if(action==='play-selected'){playSelected(element);return;}
+ if(action==='creature'){if(ui.selected?.type==='card'||(ui.selected?.type==='attacker'&&data.side==='ai')){targetSelection({side:data.side,uid:data.uid},element);return;}if(data.side==='player'){const c=state.players.player.board.find(c=>c.uid===data.uid);if(!c?.ready||c.attacked){fx.notify(c?.attacked?'This creature already attacked.':'Summoning: this creature can attack next turn.',true,element);return;}ui.selected={type:'attacker',uid:data.uid};paint();}else{ui.inspect=data.uid;paint();}return;}
+ if(action==='hero'){if(ui.selected)targetSelection({side:data.side,hero:true},element);return;}
  if(action==='inspect'){ui.inspect=data.uid;ui.selected=null;paint();}
 }
 bindInput(stage,dispatch,()=>({screen:ui.screen,phase:state.phase,shot,modal:ui.rules}));paint();

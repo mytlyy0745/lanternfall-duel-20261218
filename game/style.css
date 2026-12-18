@@ -49,6 +49,7 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 #mute{position:absolute;right:24px;bottom:12px;z-index:15;font-size:12px;letter-spacing:1.3px;color:#b4b8b4;padding:5px}
 #toast{position:absolute;z-index:30;left:50%;top:438px;transform:translateX(-50%);padding:13px 24px;background:#441e1bef;border:1px solid #e9ab6a;border-radius:8px;font-size:16px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
 #toast.visible{opacity:1}
+#toast.illegal-toast{z-index:45;padding:8px 13px;background:linear-gradient(#552621f5,#32171df5);border-color:#ffc477;box-shadow:0 3px 14px #000b,0 0 12px #f18a4544;font-size:14px}
 .table-wordmark{position:absolute;right:26px;top:24px;text-align:center;width:176px;color:#ddc183;font:21px Georgia,serif;letter-spacing:2px}
 .table-wordmark span{display:block;font-size:13px;letter-spacing:7px;margin-top:3px}
 .hero-hud{position:absolute;left:31px;width:235px;height:137px;text-align:left;z-index:7}
