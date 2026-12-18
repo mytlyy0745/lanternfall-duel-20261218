@@ -725,3 +725,31 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .title-fan .showcase-card.showcase-3{transform:rotate(9deg) translateY(8px)}
 .title-controls{top:516px}
 .suit-legend{top:480px}
+
+/* Round 70 — result drama: the winning pair and a tangible spent lantern. */
+.result-heroes{position:absolute;inset:0;z-index:2;pointer-events:none}
+.result-hero{position:absolute;top:72px;width:190px;text-align:center;filter:drop-shadow(0 10px 12px #020811aa)}
+.result-hero.keeper-bowing{left:122px;transform:rotate(7deg) translateY(12px)}
+.result-hero.moonwarden-triumphant{right:122px;transform:rotate(-3deg) translateY(-5px)}
+.result-portrait{display:block;width:150px;height:174px;margin:0 auto 5px;filter:drop-shadow(0 0 18px #e9b95b55)}
+.result-portrait svg{width:100%;height:100%}
+.result-hero b{display:block;color:#f2d89d;font:700 12px Georgia,serif;letter-spacing:1.3px;text-shadow:0 2px 4px #020811}
+.result-hero small{display:block;margin-top:5px;color:#b6c8ba;font-size:9px;letter-spacing:1.5px}
+.moonwarden-triumphant .result-portrait{filter:drop-shadow(0 0 20px #87e4d688)}
+.keeper-bowing .result-portrait{filter:drop-shadow(0 0 16px #e5a15b55)}
+.defeat-ash-bed{display:none}
+.defeat .defeat-ash-bed{display:block;position:absolute;z-index:2;left:535px;top:218px;width:210px;height:62px;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,#62656a 0 13%,#343940 34%,#161d27 67%,transparent 72%);filter:drop-shadow(0 9px 8px #01050b)}
+.defeat-ash-bed:before{content:'';position:absolute;left:18px;right:18px;bottom:13px;height:19px;border-radius:50%;background:radial-gradient(ellipse,#a7a7a0 0 10%,#626667 27%,#30363c 55%,transparent 72%);opacity:.8}
+.defeat-ash-bed i{position:absolute;width:5px;height:5px;border-radius:50%;background:#c5bda1;box-shadow:0 0 8px #d1b87b;animation:ash-cinder 2.6s ease-out infinite}
+.defeat-ash-bed i:nth-child(1){left:42px;top:22px;animation-delay:-.4s}
+.defeat-ash-bed i:nth-child(2){left:116px;top:16px;animation-delay:-1.4s}
+.defeat-ash-bed i:nth-child(3){left:160px;top:30px;animation-delay:-2.1s}
+.defeat-smoke{position:absolute;left:89px;top:-49px;width:30px;height:70px;border-radius:50%;background:radial-gradient(ellipse at 50% 80%,#9fa5a555 0 10%,transparent 58%);filter:blur(3px);opacity:.55;animation:smoke-waver 4.5s ease-in-out infinite}
+.defeat-smoke:before,.defeat-smoke:after{content:'';position:absolute;border-radius:50%;background:#aab0ad33;filter:blur(5px)}
+.defeat-smoke:before{left:-22px;top:18px;width:31px;height:43px;transform:rotate(-18deg)}
+.defeat-smoke:after{left:19px;top:-13px;width:36px;height:50px;transform:rotate(17deg)}
+.defeat .result-lantern{top:54px;left:579px;width:122px;height:194px;z-index:3;filter:drop-shadow(0 3px 5px #01050b) drop-shadow(0 0 12px #66798a55)}
+.defeat .result-lantern svg{filter:grayscale(.8) brightness(.62);transform:rotate(12deg)}
+.defeat .result-screen h1{z-index:4}
+@keyframes ash-cinder{0%,100%{opacity:.3;transform:translateY(0) scale(.7)}35%{opacity:1}100%{transform:translateY(-27px) translateX(7px) scale(.2);opacity:0}}
+@keyframes smoke-waver{0%,100%{transform:translate(0,0) scale(.8);opacity:.3}50%{transform:translate(13px,-12px) scale(1.2);opacity:.65}}
