@@ -253,7 +253,7 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .mulligan-card{transition:transform .2s;background:transparent;border:0;color:inherit;padding:0;cursor:pointer;perspective:700px}
 .mulligan-card .card{transition:transform .35s,filter .25s;transform-style:preserve-3d}
 .mulligan-card.replace .card{outline:3px solid #ed9972;filter:brightness(.58) saturate(.7);transform:translateY(12px) rotateY(12deg) rotateZ(-2deg)}
-.mulligan-card:focus-visible{outline:2px solid #ffe4a0;outline-offset:7px;border-radius:8px}
+.mulligan-card:focus-visible{outline:3px solid var(--gold);outline-offset:7px;border-radius:8px;filter:brightness(1.12);box-shadow:0 0 0 2px #101426,0 0 14px #edc875aa}
 .mulligan-lantern{position:absolute;top:175px;width:110px;transition:filter .3s,opacity .3s}
 .mulligan-lantern.left{left:80px}
 .mulligan-lantern.right{right:80px}
