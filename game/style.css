@@ -712,3 +712,13 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .shot .resonance-line:before{content:'SUIT RESONANCE';position:absolute;left:50%;transform:translateX(-50%);color:#ffe3a0;font-size:9px;font-weight:800;letter-spacing:1.7px;top:-16px;bottom:auto;z-index:2;padding:2px 6px;border-radius:3px;background:#102720;white-space:nowrap;text-shadow:0 1px 2px #000}
 .shot .resonance-line:after{content:none}
 .shot .hand-card.is-selected .card-name{left:14px;right:24px;padding-left:2px;padding-right:2px;font-size:10px;letter-spacing:-.55px}
+
+/* Round 106 contact-sheet polish: keep the cover legible at thumbnail size. */
+.shot .player-hand{top:524px}
+.shot .hand-card{margin-bottom:3px}
+.shot .unit .card-name{left:15px;right:3px;padding-right:1px;font-size:11.5px;letter-spacing:-.3px}
+.shot .unit .cost-gem{left:-6px}
+.shot .shot-dim{background:radial-gradient(ellipse 54% 49% at 50% 47%,transparent 0 56%,#0208122e 78%,#02081288 100%)}
+.shot .hero-life,.shot .hero-shield,.shot .energy-readout strong{filter:drop-shadow(0 0 5px #fff4c466)}
+.shot .energy-readout strong{font-size:40px;color:#ead8ff}
+.shot .intent-banner,.shot .resonance-line{filter:drop-shadow(0 0 6px #f4c86b66)}
