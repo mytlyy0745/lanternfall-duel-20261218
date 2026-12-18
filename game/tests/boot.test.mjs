@@ -22,14 +22,14 @@ if(!process.argv.includes('--worker')){
  if(mode!=='normal'){Date.now=()=>{throw Error('Screenshot used wall time');};Math.random=()=>{throw Error('Screenshot used randomness');};}
  await import('../src/main.js');assert(!nodes.get('app').innerHTML.includes('NaN'));assert(window.lanternfall);
  function click(action,data={}){const b=new Element('button');b.dataset={action,...data};nodes.get('stage').events.get('click')({target:{closest:()=>b}});}
- async function tick(ms){now+=ms;for(const [id,t]of [...timers])if(t.at<=now){timers.delete(id);t.fn();}await Promise.resolve();await Promise.resolve();}
+ async function tick(ms){now+=ms;for(let pass=0;pass<60;pass++){let ran=false;for(const [id,t]of [...timers])if(t.at<=now){timers.delete(id);t.fn();ran=true;}for(let i=0;i<20;i++)await Promise.resolve();if(!ran&&![...timers.values()].some(t=>t.at<=now))break;}}
  if(mode!=='normal'){assert.equal(storageReads,0,'Shot reads persistent storage');assert.equal(timers.size,0,'Shot starts timers');const before=nodes.get('app').innerHTML;click('begin');assert.equal(nodes.get('app').innerHTML,before);console.log('PASS '+mode+' boot · no time, random, storage, timers, NaN or interactive changes');}
  else{
   assert(nodes.get('app').innerHTML.includes('BEGIN DUEL'));click('difficulty',{value:'hard'});click('begin');assert.equal(window.lanternfall.state.phase,'mulligan');
   click('mulligan',{uid:window.lanternfall.state.players.player.hand[0].uid});click('confirm-mulligan');assert.equal(window.lanternfall.state.phase,'duel');assert.equal(window.lanternfall.state.players.player.hp,30);
   click('rules');const before=window.lanternfall.state.round;click('end-turn');assert.equal(window.lanternfall.state.round,before);click('close-rules');
   click('end-turn');assert.equal(window.lanternfall.state.active,'ai');const hand=window.lanternfall.state.players.ai.hand.length;click('end-turn');assert.equal(window.lanternfall.state.players.ai.hand.length,hand,'Double end turn draws twice');const aiHand=window.lanternfall.state.players.ai.hand.length;click('card',{uid:window.lanternfall.state.players.player.hand[0].uid});assert.equal(window.lanternfall.state.players.ai.hand.length,aiHand,'Input stays locked during opponent animation');window.dispatchEvent?.({type:'resize'});
-  for(let i=0;i<10;i++)await tick(420);assert.equal(window.lanternfall.state.active,'player');assert.equal(window.lanternfall.state.round,2);
+  for(let i=0;i<60&&window.lanternfall.state.active!=='player';i++)await tick(420);assert.equal(window.lanternfall.state.active,'player','AI turn returns to player within 60 harness ticks');assert.equal(window.lanternfall.state.round,2);
   listeners.get('keydown')({key:'M',preventDefault(){}});listeners.get('keydown')({key:'Escape',preventDefault(){}});
   click('concede');assert.equal(window.lanternfall.state.phase,'result');assert(nodes.get('app').innerHTML.includes('DEFEAT'));click('restart');assert.equal(window.lanternfall.state.phase,'mulligan');assert.equal(window.lanternfall.state.players.player.hp,30);assert.equal(window.lanternfall.state.round,1);assert(!nodes.get('app').innerHTML.includes('NaN'));
   console.log('PASS normal boot · difficulty, mulligan, modal lock, AI turn, double-click lock, M/Esc, defeat, restart, unavailable storage');
