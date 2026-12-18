@@ -7,7 +7,7 @@ export function createGame(difficulty='normal',seed=9137){
  for(const side of ['player','ai']){let deck=createDeck(side);for(let i=deck.length-1;i>0;i--){let j=Math.floor(randomStep(s)*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}s.players[side]={hp:30,shield:side==='ai'&&difficulty!=='easy'?3:0,energy:0,maxEnergy:0,deck,hand:[],board:[],fatigue:0,suits:{Ember:0,Tide:0,Thorn:0,Star:0},resonated:false};for(let i=0;i<5;i++)drawCard(s,side);}
  return s;
 }
-export function logEvent(s,text){s.log.unshift(text);s.log=s.log.slice(0,6);}
+export function logEvent(s,text,meta={}){const suit=meta.suit||['Ember','Tide','Thorn','Star'].find(k=>text.toLowerCase().includes(k.toLowerCase()));const type=meta.type||(text.includes('strikes')?'attack':text.includes('turn')?'turn':text.includes('RESONANCE')?'resonance':text.includes('play')?'play':'event');s.log.unshift({text,type,suit});s.log=s.log.slice(0,12);}
 function emit(s,type,data={}){s.events.push({id:++s.serial,type,...data});}
 export function checkWinner(s){const a=s.players.player.hp<=0,b=s.players.ai.hp<=0;if(a||b){s.winner=a&&b?'draw':a?'ai':'player';s.phase='result';emit(s,'finish',{winner:s.winner});}return s.winner;}
 export function damageHero(s,side,amount,pierce=false){const p=s.players[side],blocked=pierce?0:Math.min(p.shield,amount);p.shield-=blocked;const dealt=Math.min(Math.max(0,p.hp),amount-blocked);p.hp-=amount-blocked;if(side==='ai')s.stats.damage+=dealt;emit(s,'damage',{target:side,amount,blocked});return dealt+blocked;}
