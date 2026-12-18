@@ -220,6 +220,10 @@ kbd{font:12px Arial;border:1px solid currentColor;border-radius:3px;padding:1px 
 .cancel-button{padding:3px 5px;color:#c1bda9;font-size:14px}
 .shot-dim{position:absolute;inset:0;background:#02081255;z-index:13;pointer-events:none}
 .shot .hero-hud{z-index:14}
+/* Shot source cue sits above the dim layer and below the cards for a clear, quiet read. */
+.shot .targeting-arc{z-index:15}
+.shot .shot-dim{z-index:13}
+.shot .aim-line{stroke:#e8c35d;stroke-width:2;stroke-dasharray:6 7;stroke-linecap:butt;filter:drop-shadow(0 1px 2px #09131dcc)}
 .targeting-arc{position:absolute;inset:0;width:1280px;height:720px;z-index:15;pointer-events:none;filter:drop-shadow(0 0 7px #ffd45c)}
 .aim-line{fill:none;stroke:#ffd45c;stroke-width:6;stroke-dasharray:14 10;stroke-linecap:round}
 .target-reticle{fill:none;stroke:#ff5148;stroke-width:4;filter:drop-shadow(0 0 7px #ff3e35);animation:reticle-pulse .7s ease-in-out infinite alternate;transform-origin:443px 260px}
