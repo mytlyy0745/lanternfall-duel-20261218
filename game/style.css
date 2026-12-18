@@ -719,3 +719,12 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .shot .energy-readout strong{font-size:40px;color:#ead8ff}
 .shot .intent-banner,.shot .resonance-line{filter:drop-shadow(0 0 6px #f4c86b66)}
 .player-hand,.shot .player-hand{top:520px}
+/* Round 110 contact-sheet polish */
+.player-hand,.shot .player-hand{top:496px;transform:scale(.96);transform-origin:50% 100%;}
+.hand-label{top:492px;}
+.hero-hud.ai .difficulty-tag{white-space:nowrap;position:relative;z-index:3;transform:translateY(-2px);}
+.hero-hud.ai .difficulty-tag span{font-size:10px;letter-spacing:.7px;display:inline-block;}
+.opponent-deck{right:244px;top:126px;z-index:16;color:#f3e8c8;text-shadow:0 1px 4px #000;opacity:1;}
+.opponent-deck b,.opponent-deck i{color:#fff0b0;text-shadow:0 0 6px #d7a95b99;}
+.shot .target-reticle circle:nth-child(2),.shot .target-reticle path{display:none;}
+.shot .target-reticle circle:first-child{stroke:#ff6a58;stroke-width:3;stroke-dasharray:42 9;filter:drop-shadow(0 0 3px #240b0b);}
