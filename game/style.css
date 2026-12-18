@@ -806,3 +806,13 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .title .difficulty.chosen b{color:#fff3c8}
 .title .difficulty.chosen b:before{content:'✓ ';font-weight:900}
 .title .difficulty.chosen span{color:#fff0c9}
+
+/* Round 121: hand readability within the existing footprint. */
+.hand[style*="#007c72"]{--suit:#25833d!important}
+.hand[style*="#a66a00"]{--suit:#a87908!important}
+.hand .card-name,.shot .hand-card.is-selected .card-name{top:3px;left:15px;right:15px;height:34px;padding:1px 0;font-size:14px;line-height:16px;letter-spacing:-.4px;white-space:normal;text-overflow:clip;background:#25251ff5;border-bottom:3px solid var(--suit)}
+.hand .art-window{top:39px;height:40px}
+.hand:after{border-top-width:7px;border-bottom:5px solid var(--suit)}
+.hand .card-rules strong{font-size:12px;line-height:16px;letter-spacing:0;padding:3px 0;text-shadow:0 1px 2px #000}
+.hand .card-rules span,.shot .hand .card-rules span,.shot .hand-card.is-selected .card-rules span{font-size:12px;line-height:1.15;padding:3px}
+.hand .stat-badge,.hand .spell-seal{bottom:0}
