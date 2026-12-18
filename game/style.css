@@ -756,3 +756,13 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .opponent-deck b,.opponent-deck i{color:#fff0b0;text-shadow:0 0 6px #d7a95b99;}
 .shot .target-reticle circle:nth-child(2),.shot .target-reticle path{display:none;}
 .shot .target-reticle circle:first-child{stroke:#ff6a58;stroke-width:3;stroke-dasharray:42 9;filter:drop-shadow(0 0 3px #240b0b);}
+
+/* Round 114: keep the title treatment legible and inside the stage. */
+.title .title-eyebrow{top:27px;padding:9px 28px;background:linear-gradient(90deg,transparent,#07131be8 16%,#07131bf2 50%,#07131be8 84%,transparent);border-top:1px solid #e4b96877;border-bottom:1px solid #e4b96877;text-shadow:0 2px 5px #000;z-index:6}
+.title .title-name{top:94px;font-size:79px;line-height:1.02}
+.title .title-name span{font-size:55px;line-height:1;margin-top:8px}
+.title .title-fan .showcase-card{overflow:visible}
+.title .title-fan .stat-badge{z-index:8;bottom:0}
+.title .title-links{gap:24px}
+.title .title-links .text-button,.title .title-links>span{font-size:13px;font-weight:800;letter-spacing:1.2px;text-shadow:0 2px 5px #000}
+.title .title-footer{font-size:13px;font-weight:800;letter-spacing:1.8px;text-shadow:0 2px 5px #000}
