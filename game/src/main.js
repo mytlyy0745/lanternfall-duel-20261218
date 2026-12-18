@@ -18,7 +18,7 @@ const audio=createAudio(Boolean(shot)),fx=createEffects(stage,audio,Boolean(shot
 function fitStage(){stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1280,innerHeight/720)+')';}
 window.addEventListener('resize',fitStage);fitStage();
 function updateTargets(){ui.targets=[];if(!ui.selected)return;const p=state.players.player;if(ui.selected.type==='attacker')ui.targets=legalAttackTargets(state,'player');else{const c=p.hand.find(c=>c.uid===ui.selected.uid);if(!c)return;const need=targetNeed(c);if(need==='ally')ui.targets=p.board.map(c=>({side:'player',uid:c.uid}));if(need==='enemy')ui.targets=[...state.players.ai.board.map(c=>({side:'ai',uid:c.uid})),{side:'ai',hero:true}];}}
-function paint(){
+function paint(){ const p=state.players.player; ui.noPlays=state.active!=='player'||state.phase!=='duel'||(!p.hand.some(c=>c.cost<=p.energy)||!p.board.some(c=>c.ready&&!c.attacked));
  ui.newCards=new Set(state.events.filter(e=>e.type==='draw'||e.type==='play').map(e=>e.uid));
  updateTargets();const mode=ui.screen==='title'?'title':state.phase==='result'?(state.winner==='player'?'victory':'defeat'):'duel';if(scene!==mode){scene=mode;renderScenery(stage,mode,Boolean(shot));audio.setScene(mode);}
  const focused=document.activeElement,focusData=focused?.dataset?.action?{...focused.dataset}:null;
