@@ -762,3 +762,85 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 @keyframes recoil{0%,100%{translate:0 0}24%{translate:-10px 0}42%,62%{translate:-7px 0}78%{translate:5px 0}}
 @keyframes screen-shake{0%,100%{translate:0 0}25%{translate:var(--shake,-4px) 0}50%{translate:calc(var(--shake) * -1) 0}75%{translate:calc(var(--shake) * .5) 0}}
 @keyframes resonance-target{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.82;transform:scale(1.045)}55%{opacity:1;transform:scale(1.015)}}
+
+/* Smaller-cards variant (Li 2026-12-18: 牌的比例改小一点,整体更好看).
+   ~16% linear shrink on every card face; font sizes held as close to the
+   original as the smaller face allows so names/numbers/rules stay readable
+   in the 1280x720 judge screenshot. Layout lanes re-spaced for breathing room. */
+/* base / showcase / mulligan / inspect card: 142x196 -> 120x166 */
+.card{--w:120px;--h:166px}
+.card-name{top:5px;left:6px;right:6px;height:22px;font-size:13px}
+.art-window{top:29px;left:4px;right:4px;height:74px}
+.card-rules{top:106px;left:3px;right:3px}
+.card-rules strong{font-size:11px;padding:2px 0}
+.card-rules span{font-size:11px;line-height:1.18;padding:4px 3px}
+.cost-gem{left:-10px;top:-9px;width:31px;height:34px;font-size:24px;line-height:30px}
+.suit-mark{width:24px;height:24px;font-size:18px}
+.stat-badge{width:34px;height:32px;font-size:24px;line-height:28px;bottom:-7px}
+.spell-seal{width:31px;height:31px;font-size:25px;line-height:26px;bottom:-4px}
+.suit-label{bottom:6px;left:28px;right:28px}
+/* board unit: 124x126 -> 104x106 */
+.card.unit{--w:104px;--h:106px}
+.unit .card-name{font-size:12px;top:2px;left:2px;right:2px;height:20px;letter-spacing:-.4px}
+.unit .art-window{top:22px;height:66px;left:2px;right:2px}
+.unit .card-rules{top:90px;left:1px;right:1px}
+.unit .card-rules strong{font-size:10px;padding:2px}
+.unit .cost-gem{width:24px;height:27px;font-size:20px;line-height:23px;left:-8px;top:-8px}
+.unit .suit-mark{top:22px;width:20px;height:20px;font-size:15px}
+.unit .stat-badge{width:29px;height:26px;font-size:20px;line-height:22px;bottom:2px}
+.unit .attack-stat{left:2px}
+.unit .health-stat{right:2px}
+.board-card{min-width:104px}
+.board-row{gap:48px}
+.opponent-board{top:188px}
+.player-board{top:376px}
+.resonance-line{top:318px}
+.shot .resonance-line{top:318px}
+/* hand card: 142x164 -> 118x138, slot 124 -> 106 with real gaps */
+.hand .card{--w:118px;--h:138px}
+.hand .card-name{font-size:12.5px;top:4px;height:21px;letter-spacing:-.5px}
+.hand .art-window{top:26px;height:50px}
+.hand .card-rules{top:79px}
+.hand .card-rules strong{font-size:10px;padding:2px 0}
+.hand .card-rules span{font-size:11px;line-height:1.15;padding:3px 3px}
+.hand .stat-badge{width:32px;height:29px;font-size:23px;line-height:25px}
+.player-hand{top:556px;gap:10px}
+.shot .player-hand{top:556px}
+.hand-card{flex:0 0 106px;width:106px}
+.hand-label{top:534px}
+.shot .hand-card.is-selected{flex-basis:128px;width:128px;transform:translate(468px,-188px) rotate(-2deg) scale(1.12)}
+.shot .shot-damage{top:140px;left:462px}
+/* mini card: 88x103 -> 76x89 */
+.card.mini{--w:76px;--h:89px}
+.mini .card-name{font-size:9.5px;top:3px;height:16px}
+.mini .art-window{top:19px;height:50px}
+.mini .cost-gem{width:22px;height:24px;font-size:18px;line-height:20px;left:-7px;top:-5px}
+.mini .suit-mark{width:18px;height:18px;top:20px;font-size:13px}
+.mini .stat-badge{width:25px;height:23px;font-size:18px;line-height:20px;bottom:-5px}
+.mini .spell-seal{width:24px;height:24px;font-size:19px;line-height:20px}
+/* title fan + mulligan: smaller showcase cards, more air */
+.title-fan{top:284px;height:178px;gap:36px}
+.mulligan-hand{gap:30px}
+/* iteration 2: beat .shot/.showcase specificity, un-truncate long names */
+.card{--w:124px;--h:170px}
+.art-window{height:76px}
+.card-rules{top:108px}
+.card-name{font-size:12.5px;letter-spacing:-.7px}
+.showcase .card-name{font-size:12.5px;letter-spacing:-.7px}
+.hand .card-name{font-size:11.8px;letter-spacing:-.7px}
+.shot .hand .card{--w:118px;--h:138px}
+.shot .hand .card-rules{top:79px}
+.shot .hand-card.is-selected .card-name{font-size:11.8px;letter-spacing:-.7px}
+.title-fan{height:182px}
+/* iteration 3: full stat badges visible, long names clear of suit mark */
+.player-hand{top:538px}
+.shot .player-hand{top:538px}
+.hand-label{top:516px}
+.selection-prompt{top:490px}
+.hand .card-name{padding-right:15px}
+.card-name{padding-right:13px}
+.unit .card-name{padding-right:11px}
+.shot .hand-card.is-selected{transform:translate(468px,-206px) rotate(-2deg) scale(1.12)}
+.card-name{padding-right:8px}
+.hand .card-name{padding-right:10px}
+.unit .card-name{padding-right:6px}
