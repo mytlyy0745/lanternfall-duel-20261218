@@ -428,6 +428,16 @@ to{opacity:.9}}
 .resonance-example small{color:#b8c5bb}
 .keyword-list{margin:13px auto;padding:11px 15px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:5px;color:#bfccbf}
 .keyword-list>b{color:#f0d39a;letter-spacing:2px}
+
+/* Round 113: table cover focal contrast. */
+.shot .selected{border-color:#fff0a6;box-shadow:0 0 0 3px #ffe27c,0 0 38px #ffcf55dd,0 0 70px #ffae3e66,0 7px 16px #000b}
+.shot .targeting-arc .aim-line{stroke:#fff0a1;stroke-width:6;filter:drop-shadow(0 0 5px #ffc348) drop-shadow(0 0 11px #ff8e36)}
+.shot .targeting-arc .target-reticle{stroke:#fff0a1;stroke-width:4;filter:drop-shadow(0 0 6px #ff8e36)}
+.shot .intent-banner b{font-size:20px}
+.shot .hero-vitals strong{font-size:27px}
+.shot .chronicle{filter:brightness(.82)}
+.shot #scenery .hanging-lantern,.shot #scenery .edge-lantern,.shot #scenery .pagoda{filter:brightness(.78)}
+.shot .board-card .card-name{z-index:5;left:8px;right:8px;padding:0 3px;font-size:12px;letter-spacing:-.25px;white-space:normal;line-height:1.05}
 .keyword-list strong{color:#e9bd69}
 .intent-banner.intent-lethal{background:linear-gradient(110deg,#8d2027f5,#4b1828f5);box-shadow:0 0 28px #ff3d4b75,inset 0 0 15px #ff77772c;animation:lethal-pulse 1.15s ease-in-out infinite alternate}
 .intent-lethal .intent-icon{color:#fff0b0;text-shadow:0 0 18px #ff253f}
