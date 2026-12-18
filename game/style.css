@@ -580,3 +580,16 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .intent-banner.intent-lethal{border-color:#e17a69}
 .difficulty{position:relative;overflow:hidden}.difficulty.chosen{border-color:var(--brass-light);box-shadow:0 0 0 2px #d8ae6155,0 8px 22px #02070bcc,inset 0 1px #fff2c544}
 .mulligan-tray{box-shadow:0 18px 45px #0008,inset 0 1px #ffe5a333,inset 0 0 0 1px #5d452733}.result-stats>div{background:linear-gradient(145deg,#16292dee,#0c1b22ee)}
+
+/* Cover shot staging round 2: poster-like scale, action glow, and expressive guardians. */
+.shot .opponent-board .board-card:nth-child(1){transform:translateY(-8px) scale(1.16) rotate(-2deg);z-index:3}
+.shot .opponent-board .board-card:nth-child(2){transform:translateY(5px) scale(.9) rotate(3deg);z-index:2}
+.shot .opponent-board .board-card:nth-child(3){transform:translateY(-2px) scale(1.03) rotate(-1deg);z-index:1}
+.shot .player-board .board-card:nth-child(1){transform:translateY(4px) scale(.92) rotate(-3deg)}
+.shot .player-board .board-card:nth-child(2){transform:translateY(-7px) scale(1.12) rotate(2deg);z-index:3}
+.shot .player-board .board-card:nth-child(3){transform:translateY(2px) scale(1) rotate(-1deg);z-index:2}
+.shot .opponent-board .board-card:first-child .card{filter:brightness(1.28) saturate(1.35) drop-shadow(0 0 12px #ff8558);outline-color:#ffd08a;box-shadow:0 0 30px #ff744f99,0 0 7px #ffe0a8}
+.shot .hero-hud.ai{transform:rotate(-2deg) scale(1.04);filter:drop-shadow(0 0 9px #ff9a5c88)}
+.shot .hero-hud.player{transform:rotate(2deg) scale(1.04);filter:drop-shadow(0 0 9px #77e2c688)}
+.shot .shot-damage{font-size:48px;filter:drop-shadow(0 0 10px #ff6a42);transform:rotate(-7deg) scale(1.08)}
+.shot .suit-slot.preview{border-color:#ffd978;background:#5a3d2188;box-shadow:0 0 16px #ffbd4d,inset 0 0 12px #ffe8a044}
