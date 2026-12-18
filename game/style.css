@@ -395,14 +395,14 @@ to{opacity:1}
 .resonance-line{right:245px}
 .hand-label{left:270px;top:510px}
 .hand-label span{margin-left:130px}
-.player-hand{left:249px;width:750px;top:528px;gap:0}
+.player-hand{left:249px;width:750px;top:506px;gap:0}
 .hand-card{flex-basis:124px;width:124px}
 .hand-card.is-selected{transform:translateY(-23px) rotate(0deg) scale(1.04)}
 .hand-card:hover,.hand-card:focus-visible{transform:translateY(-29px) scale(1.05)}
-.hand .card{--h:168px}
+.hand .card{--h:184px}
 .hand .art-window{height:69px}
 .hand .card-rules{top:100px}
-.hand .card-rules span{font-size:12px;line-height:1.16}
+.hand .card-rules span{font-size:12px;line-height:1.2;padding:5px 4px}
 .player-hand .card-inner{background:linear-gradient(110deg,#f9edcf,#e9d7ac 72%,#fbefcf)}
 .suit-label{font-weight:700}
 .turn-control{top:522px}
@@ -429,7 +429,7 @@ to{opacity:1}
 .hand .card-rules span{font-size:13px;line-height:1.12;padding:4px 2px}
 .hand .card-rules span b{color:var(--suit)}
 .hand .card-rules{top:97px}
-.hand .art-window{height:66px}
+.hand .art-window{height:62px}
 .hand .suit-label{display:none}
 .unit .card-name{font-size:14px;letter-spacing:-.5px}
 .mini .cost-gem{font-size:22px}
