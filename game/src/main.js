@@ -12,15 +12,15 @@ import {createScreenshotScene,SHOT_MODES} from './shots.js';
 const stage=document.getElementById('stage'),app=document.getElementById('app');
 const query=new URLSearchParams(location.search).get('shot'),shot=SHOT_MODES.includes(query)?query:null;
 let state=shot?createScreenshotScene(shot):createGame(),generation=0,aborter=new AbortController(),scene=null;
-let seenTutorial=false,difficulty='normal';try{if(!shot){seenTutorial=localStorage.getItem('lanternfall-tutorial')==='done';const saved=localStorage.getItem('lanternfall-difficulty');difficulty=['easy','normal','hard'].includes(saved)?saved:'normal';}}catch{}
-const ui={screen:!shot||shot==='title'?'title':'duel',difficulty,mulligan:[],selected:shot==='table'?{type:'card',uid:state.players.player.hand[2].uid}:null,targets:[],locked:false,rules:false,tutorial:!seenTutorial&&!shot,tutorialStep:0,inspect:null,shot};
+let seenTutorial=false,difficulty='normal'; const session={wins:0,losses:0};try{if(!shot){seenTutorial=localStorage.getItem('lanternfall-tutorial')==='done';const saved=localStorage.getItem('lanternfall-difficulty');difficulty=['easy','normal','hard'].includes(saved)?saved:'normal';}}catch{}
+const ui={session,screen:!shot||shot==='title'?'title':'duel',difficulty,mulligan:[],selected:shot==='table'?{type:'card',uid:state.players.player.hand[2].uid}:null,targets:[],locked:false,rules:false,tutorial:!seenTutorial&&!shot,tutorialStep:0,inspect:null,shot};
 const audio=createAudio(Boolean(shot)),fx=createEffects(stage,audio,Boolean(shot));
 function fitStage(){stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1280,innerHeight/720)+')';}
 window.addEventListener('resize',fitStage);fitStage();
 function updateTargets(){ui.targets=[];if(!ui.selected)return;const p=state.players.player;if(ui.selected.type==='attacker')ui.targets=legalAttackTargets(state,'player');else{const c=p.hand.find(c=>c.uid===ui.selected.uid);if(!c)return;const need=targetNeed(c);if(need==='ally')ui.targets=p.board.map(c=>({side:'player',uid:c.uid}));if(need==='enemy')ui.targets=[...state.players.ai.board.map(c=>({side:'ai',uid:c.uid})),{side:'ai',hero:true}];}}
 function paint(){ const p=state.players.player; ui.noPlays=state.active!=='player'||state.phase!=='duel'||(!p.hand.some(c=>c.cost<=p.energy)||!p.board.some(c=>c.ready&&!c.attacked));
  ui.newCards=new Set(state.events.filter(e=>e.type==='draw'||e.type==='play').map(e=>e.uid));
- updateTargets();const mode=ui.screen==='title'?'title':state.phase==='result'?(state.winner==='player'?'victory':'defeat'):'duel';if(scene!==mode){scene=mode;renderScenery(stage,mode,Boolean(shot));audio.setScene(mode);}
+ updateTargets();const mode=ui.screen==='title'?'title':state.phase==='result'?(state.winner==='player'?'victory':'defeat'):'duel';if(scene!==mode){scene=mode;if(mode==='victory')session.wins++;if(mode==='defeat')session.losses++;renderScenery(stage,mode,Boolean(shot));audio.setScene(mode);}
  const focused=document.activeElement,focusData=focused?.dataset?.action?{...focused.dataset}:null;
  renderGame(app,state,ui);document.getElementById('mute').textContent=audio.muted?'♫ SOUND OFF':'♫ SOUND ON';document.getElementById('mute').setAttribute('aria-label',audio.muted?'Unmute sound (M)':'Mute sound (M)');
  if(focusData){const node=[...app.querySelectorAll('[data-action]')].find(n=>n.dataset.action===focusData.action&&n.dataset.uid===focusData.uid&&n.dataset.value===focusData.value&&n.dataset.side===focusData.side);node?.focus({preventScroll:true});}
