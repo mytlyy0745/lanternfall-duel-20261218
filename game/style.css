@@ -722,3 +722,6 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .shot .hero-life,.shot .hero-shield,.shot .energy-readout strong{filter:drop-shadow(0 0 5px #fff4c466)}
 .shot .energy-readout strong{font-size:40px;color:#ead8ff}
 .shot .intent-banner,.shot .resonance-line{filter:drop-shadow(0 0 6px #f4c86b66)}
+
+/* Round 108: lift the hand so every stat badge clears the stage edge. */
+.player-hand,.shot .player-hand{top:520px}
