@@ -863,3 +863,8 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .shot .board-card .card,.shot .hand-card.is-selected .card{filter:brightness(1.14) saturate(1.08) drop-shadow(0 6px 8px #000d)}
 .shot .hero-life,.shot .hero-shield,.shot .end-turn{filter:brightness(1.08) drop-shadow(0 0 7px #ffe0a455)}
 .shot .difficulty-tag,.shot .unit-state,.shot .opponent-deck{opacity:.72}
+/* Round 131: give each suit a distinct small art-window silhouette and hue. */
+.card[style*="--suit:#d83d28"] .art-window .illustration{filter:saturate(1.34) contrast(1.1) sepia(.12) hue-rotate(-12deg)}
+.card[style*="--suit:#2879c7"] .art-window .illustration{filter:saturate(1.38) contrast(1.1) hue-rotate(8deg)}
+.card[style*="--suit:#007c72"] .art-window .illustration{filter:saturate(1.42) contrast(1.12) hue-rotate(-8deg)}
+.card[style*="--suit:#a66a00"] .art-window .illustration{filter:saturate(1.42) contrast(1.12) sepia(.16) hue-rotate(8deg)}
