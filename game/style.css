@@ -776,8 +776,10 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .intent-banner small{font-size:13px;letter-spacing:1px}
 .intent-banner b{font-size:15px;font-weight:700}
 .chronicle:not(.expanded) .log-entries{max-height:none}
-.chronicle:not(.expanded) .log-entry{display:none}
-.chronicle:not(.expanded) .log-entry.latest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;font-weight:600;line-height:1.4;margin:0}
+.chronicle:not(.expanded){min-height:0;max-height:none}
+.chronicle:not(.expanded) .log-entry{display:block;font-size:12px;line-height:1.35;margin:0 0 6px}
+.chronicle:not(.expanded) .log-entry:last-child{margin-bottom:0}
+.chronicle:not(.expanded) .log-entry.latest{font-weight:600}
 
 /* Round 118: single-line nameplates with cost clearance. */
 .card-name{left:19px;right:19px;font-size:12px;font-weight:900;white-space:nowrap}
