@@ -13,7 +13,7 @@ const stage=document.getElementById('stage'),app=document.getElementById('app');
 const query=new URLSearchParams(location.search).get('shot'),shot=SHOT_MODES.includes(query)?query:null;
 let state=shot?createScreenshotScene(shot):createGame(),generation=0,aborter=new AbortController(),scene=null;
 let seenTutorial=false,difficulty='normal'; const session={wins:0,losses:0};try{if(!shot){seenTutorial=localStorage.getItem('lanternfall-tutorial')==='done';const saved=localStorage.getItem('lanternfall-difficulty');difficulty=['easy','normal','hard'].includes(saved)?saved:'normal';}}catch{}
-const ui={session,screen:!shot||shot==='title'?'title':'duel',difficulty,mulligan:[],selected:shot==='table'?{type:'card',uid:state.players.player.hand[2].uid}:null,targets:[],locked:false,rules:false,tutorial:!seenTutorial&&!shot,tutorialStep:0,inspect:null,shot};
+const ui={session,screen:!shot||shot==='title'?'title':'duel',difficulty,mulligan:[],selected:shot==='table'?{type:'card',uid:state.players.player.hand[2].uid}:null,targets:[],locked:false,rules:false,gallery:false,gallerySuit:'All',tutorial:!seenTutorial&&!shot,tutorialStep:0,inspect:null,shot};
 const audio=createAudio(Boolean(shot)),fx=createEffects(stage,audio,Boolean(shot));
 function fitStage(){stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1280,innerHeight/720)+')';}
 window.addEventListener('resize',fitStage);fitStage();
@@ -36,7 +36,7 @@ async function dispatch(action,data={},element=null){
  if(shot)return;
  if(action==='mute'){audio.toggle();paint();return;}audio.unlock();
  if(action==='tooltip'){const c=selectedTooltip(state,data.uid);if(!c||ui.inspect)return;stage.querySelector('.card-tooltip')?.remove();const r=element.getBoundingClientRect(),b=stage.getBoundingClientRect(),scale=b.width/1280,t=document.createElement('div');t.className='card-tooltip';t.innerHTML='<b>'+c.name+'</b>'+c.cost+' energy · '+c.suit+'<p><em>“'+c.flavour+'”</em></p><p>'+c.text+'</p>'+keywordHelp(c);t.style.left=Math.min(1020,Math.max(20,(r.left-b.left)/scale))+'px';t.style.top=Math.max(150,(r.top-b.top)/scale-130)+'px';stage.append(t);return;}
- if(action==='cancel'){ui.selected=null;ui.inspect=null;ui.rules=false;paint();return;}
+ if(action==='cancel'){ui.selected=null;ui.inspect=null;ui.rules=false;ui.gallery=false;paint();return;} if(action==='gallery'){ui.gallery=true;paint();return;} if(action==='gallery-suit'){ui.gallerySuit=data.value;paint();return;}
  if(action==='rules'){ui.rules=true;paint();return;}if(action==='chronicle-toggle'){ui.chronicleExpanded=!ui.chronicleExpanded;paint();return;}if(action==='close-rules'){ui.rules=false;paint();return;}
  if(action==='tutorial-next'||action==='tutorial-skip'){if(action==='tutorial-skip'||ui.tutorialStep>=2){ui.tutorial=false;try{localStorage.setItem('lanternfall-tutorial','done');}catch{}}else ui.tutorialStep++;paint();return;}
  if(action==='resonance-help'){fx.notify(data.value+': '+SUITS[data.value].effect+'. Trigger with your second matching suit this turn.');return;}
