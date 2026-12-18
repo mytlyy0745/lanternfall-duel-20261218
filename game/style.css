@@ -844,3 +844,32 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .card-name{padding-right:8px}
 .hand .card-name{padding-right:10px}
 .unit .card-name{padding-right:6px}
+
+
+/* Round 85 — a lantern-festival town frames the existing playable table. */
+.night-sky{background:radial-gradient(ellipse at 73% 8%,#36576c66,transparent 39%),radial-gradient(ellipse at 12% 32%,#27636a44,transparent 42%),linear-gradient(#101d35,#123d46 63%,#091c2c)}
+.festival-town,.sky-lanterns{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden}
+.town-far{opacity:.76}
+.town-near{filter:drop-shadow(0 4px 5px #020d16);opacity:.94}
+.moon{background:radial-gradient(circle at 34% 28%,#e8dcb5,#c2c5ae 55%,#77949b);box-shadow:0 0 0 1px #d9e2c455,0 0 0 13px #b5d6d50b,0 0 0 30px #b5d6d505,0 0 65px 20px #8dbbc91c}
+.festival-moon{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset -14px -9px 20px #14304455,inset 7px 5px 15px #fff2ca22}
+.duel .moon{left:280px;top:7px;width:154px;height:154px}
+.duel .table-rim{left:78px;right:78px;top:158px;bottom:60px;box-shadow:0 0 0 2px #9b7947,0 0 0 6px #131d23,0 14px 36px #0009,inset 0 0 0 2px #bb934a}
+.table-felt{background:radial-gradient(ellipse 240px 190px at 0 17%,#d8943a38,transparent 80%),radial-gradient(ellipse 240px 210px at 100% 57%,#e3a54830,transparent 80%),radial-gradient(ellipse at 50% 43%,#23634e 0,#194b3e 38%,#10332d 72%,#061a20 100%)}
+.festival-strings{height:720px;stroke:#ba925b;stroke-width:1.3;opacity:.65}
+.hanging-lantern{filter:drop-shadow(0 0 12px #e6a64055)}
+.duel .edge-lantern{top:167px;width:74px;height:123px;filter:drop-shadow(0 0 24px #e9a23e55) drop-shadow(0 0 55px #e8a64922)}
+.duel .edge-lantern.left{left:49px}
+.duel .edge-lantern.right{left:auto;right:-2px;top:339px;width:91px;height:151px}
+.duel:has(.chronicle.expanded) .edge-lantern.right{visibility:hidden}
+.sky-lanterns{opacity:.78}
+.sky-lantern-drift{animation:festival-drift 12s ease-in-out var(--delay) infinite alternate}
+@keyframes festival-drift{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(3px,-6px) rotate(4deg)}}
+.water{height:84px;background:repeating-linear-gradient(0deg,transparent 0 7px,#85c3c51a 8px 9px,transparent 10px 15px),linear-gradient(#153f49e8,#091d2c 68%,#08121e);box-shadow:inset 0 2px #9ac4b82b}
+.water i{opacity:.55}
+.festival-river{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.vignette{box-shadow:inset 0 0 100px 25px #01050d99}
+/* The ending keeps its established cold palette; all decoration stays below #app. */
+.defeat .festival-town,.defeat .sky-lanterns,.defeat .festival-river{filter:saturate(.22) brightness(.7)}
+.defeat .water{filter:saturate(.4)}
+@media(prefers-reduced-motion:reduce){.sky-lantern-drift{animation:none}}
