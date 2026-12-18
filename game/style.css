@@ -876,3 +876,10 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 
 /* Round 133: result subtitle clear of headline descenders. */
 .result-screen .result-subtitle{margin-top:20px}
+
+/* Round 135: readable poster wordmark and one clear feature row. */
+.title .title-name span{letter-spacing:7px;margin-left:7px}
+.title .title-tagline{font-size:20px;color:#f5efda}
+.title .title-links{gap:26px;flex-wrap:nowrap;white-space:nowrap;margin-top:14px}
+.title .title-links .text-button,.title .title-links>span{font-size:15px;letter-spacing:1px;color:#f3dbab}
+.title .title-footer{display:none}
