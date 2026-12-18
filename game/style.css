@@ -816,3 +816,8 @@ body{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.1px}
 .hand .card-rules strong{font-size:12px;line-height:16px;letter-spacing:0;padding:3px 0;text-shadow:0 1px 2px #000}
 .hand .card-rules span,.shot .hand .card-rules span,.shot .hand-card.is-selected .card-rules span{font-size:12px;line-height:1.15;padding:3px}
 .hand .stat-badge,.hand .spell-seal{bottom:0}
+
+/* Round 122: crisp title contrast. */
+.title .title-name{background-image:linear-gradient(180deg,#fff7d0,#ffe6a0 48%,#f5cc76);text-shadow:0 2px 0 #020812,2px 0 0 #020812,-2px 0 0 #020812,0 -2px 0 #020812,0 0 5px #020812,0 0 12px #020812,0 0 24px #020812}
+.title .title-name span{color:#ffe3a0}
+.title .title-eyebrow,.title .title-tagline{color:#fff2d4;text-shadow:0 1px 2px #000,0 0 4px #000}
