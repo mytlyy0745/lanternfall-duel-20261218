@@ -48,8 +48,9 @@ async function dispatch(action,data={},element=null){
  if(action==='confirm-mulligan'){mulligan(state,ui.mulligan);ui.mulligan=[];paint();return;}
  if(ui.locked||state.active!=='player'){fx.notify('The Keeper is taking a turn. Wait for your lantern.',true);return;}
  if(state.phase!=='duel')return;
+ if(action==='end-turn'){ui.locked=true;ui.selected=null;ui.inspect=null;endTurn(state);paint();runOpponent();return;}
+ if(['card','play-selected','creature','hero','inspect'].includes(action)&&ui.locked)return;
  fx.remember();
- if(action==='end-turn'){ui.selected=null;ui.inspect=null;endTurn(state);ui.locked=true;paint();runOpponent();return;}
  if(action==='concede'){concede(state);ui.selected=null;paint();return;}
  if(action==='card'){const c=state.players.player.hand.find(c=>c.uid===data.uid);if(!c)return;if(ui.selected?.uid===data.uid&&!targetNeed(c)){playSelected(element);return;}ui.inspect=null;ui.selected={type:'card',uid:data.uid};audio.play('button');paint();if(c.cost>state.players.player.energy)fx.notify('Not enough energy. You need '+c.cost+' energy.',true,element);return;}
  if(action==='play-selected'){playSelected(element);return;}
